@@ -22,7 +22,7 @@
 | `main.municipality_area` | 全国・都道府県・郡・市区町村・政令市の区の面積。1 行が 1 地域 × 1 時点 |
 | `main.disaster_lore_monument` | 自然災害伝承碑。過去の津波・洪水・火山災害・土砂災害などを伝える石碑やモニュメント |
 | `main.mountain` | 日本の主な山岳の山頂の位置と標高。1 行が 1 つの山頂 |
-| `main.source_file` | 指定緊急避難場所・指定避難所の取得した CSV。1 行が 1 つのファイル |
+| `main.source_file` | 取得したファイル（CSV・ZIP）。1 行が 1 つのファイル |
 
 ## 使い方
 
@@ -84,7 +84,7 @@ ORDER BY monuments DESC;
 - note: 備考
 - source_sha256: この行を読んだ CSV の SHA-256
 
-`main.source_file` は取得した CSV の一覧です。1 行が 1 つのファイルで、URL・掲載ページ・sha256・取得日時を持ちます。
+`main.source_file` は取得したファイルの一覧です。1 行が 1 つのファイルで、URL・掲載ページ・sha256・取得日時を持ちます。どのテーブルも各行に、その行を読んだファイルの `source_sha256` を持ちます。
 
 ## 面積
 
@@ -99,6 +99,7 @@ ORDER BY monuments DESC;
 - area_km2: 面積（k㎡。公表単位ごとに小数第三位を四捨五入）
 - is_reference_value: 参考値（境界未定部を持ち、面積が便宜上の概算であれば TRUE）
 - note: 備考（面積から除いている区域や、どの合計に含まれるかの注記）
+- source_sha256: この行を読んだ CSV の SHA-256
 
 - 政令市とその区、都道府県とその市部・郡部は別の行として並びます。合計するときは `area_type` で絞ってください
 - 「市区町村外」は所属未定の埋立地・島と、市町村の面積に含めない湖沼（然別湖・風蓮湖・八郎潟調整池の一部・本栖湖・児島湖など）です
@@ -123,6 +124,7 @@ ORDER BY monuments DESC;
 - published_date: 公開日
 - last_revised_date: 最終修正公開日（修正していない碑は NULL）
 - restriction: 制限事項（写真の二次利用の申請先や、建立場所への立ち入りの許可）
+- source_sha256: この行を読んだ ZIP の SHA-256
 
 - 掲載は市区町村の申請によるため、碑が無い市区町村と申請していない市区町村は区別できません
 - `municipality_code` は申請した市区町村のコードで、碑の所在地と違うことがあります（宮古市のコードで所在地が山田町の碑があります）。所在地で数えるときは `address` も確認してください
@@ -141,6 +143,7 @@ ORDER BY monuments DESC;
 - prefectures / prefecture_names: 都道府県（複数にまたがる山は空白区切りの文字列 / リスト）
 - latitude / longitude: 緯度・経度
 - geometry: 山頂ポイント
+- source_sha256: この行を読んだ CSV の SHA-256
 
 - 都道府県をまたぐ山は 1 行で、県ごとには分かれていません。県で絞るときは `list_contains(prefecture_names, '長野県')` を使います
 

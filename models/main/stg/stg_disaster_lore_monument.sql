@@ -23,7 +23,8 @@ SELECT
         regexp_extract_all(revised_dates, '[0-9]{4}/[0-9]{1,2}/[0-9]{1,2}'),
         lambda d: strptime(d, '%Y/%-m/%-d')::DATE
     )) AS last_revised_date,
-    restriction
+    restriction,
+    source_path
 FROM {{ ref('raw_disaster_lore_monument') }}
 WHERE TRY_CAST(latitude AS DOUBLE) IS NOT NULL
   AND TRY_CAST(longitude AS DOUBLE) IS NOT NULL

@@ -10,6 +10,7 @@ SELECT
     area_name,
     area_km2,
     is_reference_value,
-    note
+    note,
+    source_sha256
 FROM {{ ref('stg_municipality_area') }}
 ORDER BY survey_date, area_code NULLS LAST, prefecture_name, area_name

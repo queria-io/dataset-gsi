@@ -14,7 +14,8 @@ import re
 from pathlib import Path
 from urllib.parse import urljoin
 
-from pipelines.disaster_lore import fetch
+from pipelines import source_file
+from pipelines.fetch import fetch, fetch_source
 from shared.fetch import write_atomic
 
 logger = logging.getLogger("pipelines")
@@ -29,14 +30,18 @@ LINK_RE = re.compile(r'<a href="([^"]+\.csv)"[^>]*>\s*(?:<span[^>]*>)?\s*日本�
 def download_mountain_data(dest_dir: str) -> None:
     """日本の主な山岳標高の CSV を取得して mountain.csv（UTF-8）に置く。
 
-    既に作成済みの場合はスキップする。
+    取得した CSV は dest/source_file/mountain.parquet に記録する。
+    CSV とその記録の両方が手元にある場合はスキップする。
     """
     dest = Path(dest_dir)
     dest.mkdir(parents=True, exist_ok=True)
     out_path = dest / OUTPUT
-    if out_path.exists():
+    record_path = source_file.path_for(dest, "mountain")
+    if out_path.exists() and record_path.exists():
         logger.info(f"  skip (already exists: {out_path})")
         return
+    # 取得の途中で止まっても、古い記録が新しい CSV に付かないよう先に消しておく
+    record_path.unlink(missing_ok=True)
 
     page = fetch(PAGE_URL).decode("utf-8")
     m = LINK_RE.search(page)
@@ -45,9 +50,11 @@ def download_mountain_data(dest_dir: str) -> None:
     csv_url = urljoin(PAGE_URL, m.group(1))
 
     logger.info(f"  downloading {csv_url}...")
-    text = fetch(csv_url).decode("cp932")
+    data, source = fetch_source(csv_url, PAGE_URL)
+    text = data.decode("cp932")
     rows = list(csv.reader(io.StringIO(text)))
     if len(rows) < 2:
         raise RuntimeError(f"CSV に行が無い: {csv_url}")
     write_atomic(out_path, text)
+    source_file.write(record_path, [{**source, "paths": [str(out_path)]}])
     logger.info(f"  {OUTPUT} ready in {dest} ({len(rows) - 1} rows)")

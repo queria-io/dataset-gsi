@@ -71,3 +71,6 @@ columns:
   - name: restriction
     title: 制限事項
     description: 写真の二次利用や立ち入りについての制限事項。無い碑は NULL
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります

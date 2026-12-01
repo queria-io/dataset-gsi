@@ -9,6 +9,7 @@ from read_csv(
     header=true,
     columns={
         'source_file': 'VARCHAR',
+        'source_sha256': 'VARCHAR',
         'survey_label': 'VARCHAR',
         'survey_date': 'DATE',
         'area_code': 'VARCHAR',
