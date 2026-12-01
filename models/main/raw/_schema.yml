@@ -10,3 +10,5 @@ models:
   - name: raw_disaster_lore_monument
 
   - name: raw_mountain
+
+  - name: raw_source_file

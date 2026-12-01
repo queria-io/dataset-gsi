@@ -8,7 +8,8 @@ SELECT
     accepted_evacuees,
     TRY_CAST(latitude AS DOUBLE) AS latitude,
     TRY_CAST(longitude AS DOUBLE) AS longitude,
-    note
+    note,
+    source_path
 FROM {{ ref('raw_designated_shelter') }}
 WHERE TRY_CAST(latitude AS DOUBLE) IS NOT NULL
   AND TRY_CAST(longitude AS DOUBLE) IS NOT NULL

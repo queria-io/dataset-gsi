@@ -14,7 +14,8 @@ SELECT
     COALESCE(same_address_as_shelter = '1', FALSE) AS same_address_as_shelter,
     TRY_CAST(latitude AS DOUBLE) AS latitude,
     TRY_CAST(longitude AS DOUBLE) AS longitude,
-    note
+    note,
+    source_path
 FROM {{ ref('raw_emergency_evacuation_site') }}
 WHERE TRY_CAST(latitude AS DOUBLE) IS NOT NULL
   AND TRY_CAST(longitude AS DOUBLE) IS NOT NULL
