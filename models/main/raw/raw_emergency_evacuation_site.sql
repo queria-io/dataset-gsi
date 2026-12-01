@@ -3,11 +3,12 @@
 
 {{ config(materialized='table') }}
 
--- source_path は source_file の paths と突き合わせる
-select *, 'data/mergeFromCity_2.csv' as source_path
+-- source_path は読んだファイルのパス。source_file の paths と突き合わせる
+select * exclude (filename), filename as source_path
 from read_csv(
     'data/mergeFromCity_2.csv',
     header=true,
+    filename=true,
     columns={
         'no': 'BIGINT',
         'site_id': 'VARCHAR',

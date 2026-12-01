@@ -12,5 +12,6 @@ SELECT
     prefectures,
     string_split(prefectures, ' ') AS prefecture_names,
     latitude::DOUBLE AS latitude,
-    longitude::DOUBLE AS longitude
+    longitude::DOUBLE AS longitude,
+    source_path
 FROM {{ ref('raw_mountain') }}

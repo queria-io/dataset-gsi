@@ -1,11 +1,10 @@
 """取得したファイルの記録 (source_file) を Parquet に書く。
 
-1 行が 1 つの取得ファイル。download() が返す行に、掲載ページの URL (page_url) と、
-そのファイルから作った手元のファイル (paths) を足して書く。dbt の raw が読み、
+1 行が 1 つの取得ファイル。fetch_file() などが返す行に、掲載ページの URL (page_url) と、
+そのファイルから作った手元のファイル (paths) を足して書く。dbt の raw が data/source_file/*.parquet を読み、
 各テーブルの行の source_path を paths と突き合わせて source_sha256 を付ける。
 
-記録は取得先のフォルダごとに source_file.parquet に置く。展開済みのファイルが
-あって取得をスキップした回も、前回の記録がそのまま残る。同じ URL の行は置き換える。
+記録は取得の処理ごとに data/source_file/<名前>.parquet に置く。write は渡した行でそのファイルを丸ごと置き換える。
 """
 
 import json
@@ -25,34 +24,42 @@ COLUMNS = {
     "paths": "VARCHAR[]",
 }
 
-FILE_NAME = "source_file.parquet"
+DIR_NAME = "source_file"
 
 
-def _read(path: Path) -> list[dict]:
+def path_for(dest: Path, name: str) -> Path:
+    return dest / DIR_NAME / f"{name}.parquet"
+
+
+def _quote(path: Path) -> str:
+    return "'" + str(path).replace("'", "''") + "'"
+
+
+def read(path: Path) -> dict[str, dict]:
+    """path の行を URL ごとに返す。記録が無ければ空。"""
     if not path.exists():
-        return []
+        return {}
     con = duckdb.connect()
     try:
-        cursor = con.execute(f"select * from read_parquet('{path}')")
+        cursor = con.execute(f"select * from read_parquet({_quote(path)})")
         names = [d[0] for d in cursor.description]
-        return [dict(zip(names, row)) for row in cursor.fetchall()]
+        return {row["url"]: row for row in (dict(zip(names, values)) for values in cursor.fetchall())}
     finally:
         con.close()
 
 
-def record(dest: Path, rows: list[dict]) -> None:
-    """dest/source_file.parquet に rows を書く。前回の記録のうち同じ URL の行は置き換える。"""
-    path = dest / FILE_NAME
-    merged = {r["url"]: r for r in _read(path)} | {r["url"]: r for r in rows}
+def write(path: Path, rows: list[dict]) -> None:
+    """path を rows で置き換える。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
     lines = path.with_suffix(".jsonl")
     lines.write_text(
-        "".join(json.dumps({c: r.get(c) for c in COLUMNS}, ensure_ascii=False) + "\n" for r in merged.values())
+        "".join(json.dumps({c: r.get(c) for c in COLUMNS}, ensure_ascii=False) + "\n" for r in rows)
     )
     con = duckdb.connect()
     try:
         con.execute(
-            f"copy (select * from read_json('{lines}', format = 'newline_delimited', columns = {COLUMNS}) order by url) "
-            f"to '{path}'"
+            f"copy (select * from read_json({_quote(lines)}, format = 'newline_delimited', columns = {COLUMNS}) "
+            f"order by url) to {_quote(path)}"
         )
     finally:
         con.close()
