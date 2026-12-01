@@ -18,5 +18,7 @@ SELECT
     latitude,
     longitude,
     ST_Point(longitude, latitude) AS geometry,
-    note
-FROM {{ ref('stg_emergency_evacuation_site') }}
+    note,
+    sf.sha256 AS source_sha256
+FROM {{ ref('stg_emergency_evacuation_site') }} AS t
+LEFT JOIN {{ ref('stg_source_file') }} AS sf ON list_contains(sf.paths, t.source_path)

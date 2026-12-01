@@ -9,10 +9,13 @@ https://www.gsi.go.jp/bousaichiri/hinanbasho.html
 
 import logging
 from pathlib import Path
-from urllib.request import Request, urlopen
+
+from pipelines.source_file import record
+from shared.fetch import fetch_file
 
 logger = logging.getLogger("pipelines")
 
+PAGE_URL = "https://www.gsi.go.jp/bousaichiri/hinanbasho.html"
 BASE_URL = "https://hinanmap.gsi.go.jp/hinanjocp/defaultFtpData/csv"
 
 FILES = [
@@ -26,7 +29,7 @@ FILES = [
 def download_evacuation_data(dest_dir: str) -> None:
     """全国統合版の指定緊急避難場所・指定避難所 CSV をダウンロードする。
 
-    既にダウンロード済みの場合はスキップする。
+    取得したファイルは dest/source_file.parquet に記録する。既にダウンロード済みの場合はスキップする。
     """
     dest = Path(dest_dir)
     dest.mkdir(parents=True, exist_ok=True)
@@ -38,9 +41,6 @@ def download_evacuation_data(dest_dir: str) -> None:
             continue
 
         logger.info(f"  downloading {filename}...")
-        req = Request(f"{BASE_URL}/{filename}", headers={"User-Agent": "dataset-gsi"})
-        tmp_path = csv_path.with_suffix(".tmp")
-        with urlopen(req) as resp, open(tmp_path, "wb") as f:
-            f.write(resp.read())
-        tmp_path.rename(csv_path)
+        source = fetch_file(f"{BASE_URL}/{filename}", csv_path, user_agent="dataset-gsi")
+        record(dest, [{**source, "page_url": PAGE_URL, "paths": [str(csv_path)]}])
         logger.info(f"  {filename} ready in {dest}")

@@ -22,6 +22,7 @@
 | `main.municipality_area` | 全国・都道府県・郡・市区町村・政令市の区の面積。1 行が 1 地域 × 1 時点 |
 | `main.disaster_lore_monument` | 自然災害伝承碑。過去の津波・洪水・火山災害・土砂災害などを伝える石碑やモニュメント |
 | `main.mountain` | 日本の主な山岳の山頂の位置と標高。1 行が 1 つの山頂 |
+| `main.source_file` | 指定緊急避難場所・指定避難所の取得した CSV。1 行が 1 つのファイル |
 
 ## 使い方
 
@@ -67,6 +68,7 @@ ORDER BY monuments DESC;
 - latitude / longitude: 緯度・経度
 - geometry: 避難場所ポイント（EPSG:6668 / JGD2011）
 - note: 備考
+- source_sha256: この行を読んだ CSV の SHA-256。`main.source_file` の sha256 と結合すると、取得した URL と日時を確認できます
 
 `main.designated_shelter` の列:
 
@@ -80,6 +82,9 @@ ORDER BY monuments DESC;
 - latitude / longitude: 緯度・経度
 - geometry: 避難所ポイント（EPSG:6668 / JGD2011）
 - note: 備考
+- source_sha256: この行を読んだ CSV の SHA-256
+
+`main.source_file` は取得した CSV の一覧です。1 行が 1 つのファイルで、URL・掲載ページ・sha256・取得日時を持ちます。
 
 ## 面積
 

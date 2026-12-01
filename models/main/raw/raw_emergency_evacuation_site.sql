@@ -3,7 +3,8 @@
 
 {{ config(materialized='table') }}
 
-select *
+-- source_path は source_file の paths と突き合わせる
+select *, 'data/mergeFromCity_2.csv' as source_path
 from read_csv(
     'data/mergeFromCity_2.csv',
     header=true,
