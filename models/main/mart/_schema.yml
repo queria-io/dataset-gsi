@@ -40,6 +40,8 @@ models:
         data_type: varchar
       - name: source_sha256
         data_type: varchar
+        data_tests:
+          - not_null
 
   - name: designated_shelter
     access: public
@@ -68,6 +70,8 @@ models:
         data_type: varchar
       - name: source_sha256
         data_type: varchar
+        data_tests:
+          - not_null
 
   - name: municipality_area
     access: public
@@ -90,6 +94,10 @@ models:
         data_type: boolean
       - name: note
         data_type: varchar
+      - name: source_sha256
+        data_type: varchar
+        data_tests:
+          - not_null
 
   - name: disaster_lore_monument
     access: public
@@ -141,6 +149,10 @@ models:
         data_type: date
       - name: restriction
         data_type: varchar
+      - name: source_sha256
+        data_type: varchar
+        data_tests:
+          - not_null
 
   - name: mountain
     access: public
@@ -173,6 +185,10 @@ models:
         data_type: double
       - name: geometry
         data_type: geometry
+      - name: source_sha256
+        data_type: varchar
+        data_tests:
+          - not_null
 
   - name: source_file
     access: public

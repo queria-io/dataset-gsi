@@ -1,16 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 取得したファイル
 description: |-
-  指定緊急避難場所データのサイトから取得した CSV の一覧です。1 行が 1 つのファイルです。
+  国土地理院のサイトから取得したファイルの一覧です。1 行が 1 つのファイルです。
 
-  - emergency_evacuation_site・designated_shelter の source_sha256 が、この表の sha256 に当たります
+  - 各テーブルの source_sha256 が、この表の sha256 に当たります
   - ファイル本体は保存していません。url から取得し直せます
 topics:
   - 国土地理院
-  - 避難所
   - 取得ファイル
 sources:
   - hinanbasho
+  - OLD-MENCHO-title
+  - denshouhi_datainfo
+  - kihonjohochousa41139
 primary_key: [sha256]
 columns:
   - name: url

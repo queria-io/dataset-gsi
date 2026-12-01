@@ -3,10 +3,12 @@
 
 {{ config(materialized='table') }}
 
-select *
+-- source_path は読んだファイルのパス。source_file の paths と突き合わせる
+select * exclude (filename), filename as source_path
 from read_csv(
     'data/mountain.csv',
     header=true,
+    filename=true,
     columns={
         'serial_number': 'VARCHAR',
         'index_number': 'VARCHAR',
