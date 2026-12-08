@@ -1,0 +1,29 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 地物種別コード
+description: |-
+  最適化ベクトルタイルの地物種別コード・注記分類コードと、その名前の一覧です。1 行が 1 つのレイヤーの 1 つのコードです。
+
+  - 国土地理院の「注記分類コード・地物種別コード一覧」（Excel）から取っています
+  - 各テーブルの type・subtype は、この表の name・part をコードで引いたものです
+  - 一覧にはズームレベル 16 では使わないコード（都道府県名の注記など）も入っています
+topics:
+  - 地図
+  - コード
+  - 国土地理院
+sources:
+  - optimal_bvmap
+primary_key: [layer, code]
+columns:
+  - name: layer
+    title: レイヤー
+    description: タイルのレイヤー名（RdEdg・BldA など）
+    dimension: categorical
+  - name: code
+    title: コード
+    description: タイルの vt_code
+  - name: name
+    title: 名前
+    description: コードの分類の名前（「普通建物」「道路縁 通常部」「標高点（測点）」など）
+  - name: part
+    title: 細分
+    description: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL

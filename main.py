@@ -1,60 +1,72 @@
 """国土地理院 データパイプライン。
 
-1. evacuation: 指定緊急避難場所・指定避難所の全国統合 CSV 取得
-2. area:       全国都道府県市区町村別面積調の CSV 取得
-3. disaster_lore: 自然災害伝承碑の全国 CSV 取得
-4. mountain:   日本の主な山岳標高の CSV 取得
-5. dbt:        dbt ビルド
+スキーマごとに取得して dbt build する。作るスキーマは SYNC_MODE（カンマ区切り）で選び、
+空なら main だけを作る。選ばなかったスキーマのテーブルは、公開中のバージョンのまま残る
+（shared/scripts/build-fdl.sh は公開中のカタログを clone してから作る）。
+
+- main: 指定緊急避難場所・指定避難所、面積調、自然災害伝承碑、山岳標高（どれも小さい CSV）
+- base_map: 最適化ベクトルタイル（PMTiles は全国で約 17GB。GitHub のランナーのディスクに収まらないので、手元で作る）
+
+例: SYNC_MODE=base_map scripts/build.sh
 """
 
 import logging
+import os
 
 from dbt.cli.main import dbtRunner
 
 from pipelines.area import download_area_data
+from pipelines.base_map import download_base_map
 from pipelines.disaster_lore import download_disaster_lore_data
 from pipelines.evacuation import download_evacuation_data
 from pipelines.mountain import download_mountain_data
 
+# dbt を読み込むとルートロガーが先に設定されるので、force で上書きする
+logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
 logger = logging.getLogger("pipelines")
 
 
-def dbt_build():
+def download_main() -> None:
+    logger.info("evacuation (指定緊急避難場所・指定避難所)")
+    download_evacuation_data("data")
+    logger.info("area (全国都道府県市区町村別面積調)")
+    download_area_data("data")
+    logger.info("disaster_lore (自然災害伝承碑)")
+    download_disaster_lore_data("data")
+    logger.info("mountain (日本の主な山岳標高)")
+    download_mountain_data("data")
+
+
+DOWNLOADS = {
+    "main": download_main,
+    "base_map": download_base_map,
+}
+
+
+def schemas() -> list[str]:
+    names = [s.strip() for s in os.environ.get("SYNC_MODE", "").split(",") if s.strip()] or ["main"]
+    unknown = sorted(set(names) - DOWNLOADS.keys())
+    if unknown:
+        raise SystemExit(f"SYNC_MODE に知らないスキーマがある: {', '.join(unknown)}")
+    return names
+
+
+def dbt_build(names: list[str]) -> None:
     dbt = dbtRunner()
-
-    result = dbt.invoke(["deps"])
-    if not result.success:
-        raise SystemExit("dbt deps failed")
-
-    result = dbt.invoke(["build"])
-    if not result.success:
-        raise SystemExit("dbt build failed")
-
-    result = dbt.invoke(["docs", "generate"])
-    if not result.success:
-        raise SystemExit("dbt docs generate failed")
+    # models/<スキーマ>/ のフォルダで選ぶ
+    select = ["--select", *(f"path:models/{name}" for name in names)]
+    for command in (["deps"], ["build", *select], ["docs", "generate"]):
+        if not dbt.invoke(command).success:
+            raise SystemExit(f"dbt {' '.join(command)} failed")
 
 
 def main():
-    # 1. 指定緊急避難場所・指定避難所 CSV
-    logger.info("1/5: evacuation (指定緊急避難場所・指定避難所)")
-    download_evacuation_data("data")
-
-    # 2. 全国都道府県市区町村別面積調 CSV
-    logger.info("2/5: area (全国都道府県市区町村別面積調)")
-    download_area_data("data")
-
-    # 3. 自然災害伝承碑 CSV
-    logger.info("3/5: disaster_lore (自然災害伝承碑)")
-    download_disaster_lore_data("data")
-
-    # 4. 日本の主な山岳標高 CSV
-    logger.info("4/5: mountain (日本の主な山岳標高)")
-    download_mountain_data("data")
-
-    # 5. dbt ビルド
-    logger.info("5/5: dbt build")
-    dbt_build()
+    names = schemas()
+    for name in names:
+        logger.info("download: %s", name)
+        DOWNLOADS[name]()
+    logger.info("dbt build: %s", ", ".join(names))
+    dbt_build(names)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,39 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 地形表記線
+description: |-
+  国土地理院最適化ベクトルタイルのレイヤー TpgphLine です。崖・岩・雨裂・凹地などの地形を表す線です。1 行が 1 つの地物のうち、ズームレベル 16 のタイル 1 枚に入る部分です。
+
+  - タイルの境界をまたぐ地物は、タイルごとの複数の行に分かれています。形は境界で切ってあり、隣のタイルの行と重なりません
+  - 縮尺レベル 25000 または 2500 の地図情報から作られていて、どちらかは地域で違います
+  - タイルの順（tile_x・tile_y の近いもの）に並べてあるので、範囲で絞り込むと速く読めます
+topics:
+  - 地図
+  - 国土地理院
+sources:
+  - optimal_bvmap
+primary_key: [tile_x, tile_y, feature_index]
+columns:
+  - name: tile_x
+    title: タイルの x
+    description: 地物の部分が入っているズームレベル 16 のタイル（約 600m 角）の x
+  - name: tile_y
+    title: タイルの y
+    description: 地物の部分が入っているズームレベル 16 のタイルの y
+  - name: feature_index
+    title: タイル内の番号
+    description: タイルの中でのそのレイヤーの地物の順番（0 から）。配布されるタイルが更新されると変わる
+  - name: code
+    title: 地物種別コード
+    description: タイルの vt_code。名前は base_map.code にある
+  - name: type
+    title: 種別
+    description: 地物種別コードの名前
+  - name: subtype
+    title: 種別の細分
+    description: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+  - name: geometry
+    title: ジオメトリ
+    description: 地物のタイルの中の部分の形（経緯度 JGD2011）。タイルの境界で切ってある
+  - name: source_sha256
+    title: 元のファイル
+    description: 取得した PMTiles の sha256。base_map.source_file の sha256 を指す
