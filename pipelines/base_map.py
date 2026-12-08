@@ -159,6 +159,20 @@ def to_lonlat(x: int, y: int, extent: int):
     return transform
 
 
+def clip_to_tile(geom, extent: int):
+    """タイルの外にはみ出した部分（隣のタイルと重なる部分）を切り落とす。
+
+    clip_by_rect は境界の上の点を落とすので、点は左上の辺を含み右下の辺を含まない範囲で選ぶ。
+    境界の上の点は、どちらか一方のタイルの行にだけ入る。
+    """
+    if geom.geom_type in ("Point", "MultiPoint"):
+        points = [p for p in shapely.get_parts(geom) if 0 <= p.x < extent and 0 <= p.y < extent]
+        if not points:
+            return shapely.Point()
+        return points[0] if geom.geom_type == "Point" else shapely.MultiPoint(points)
+    return shapely.clip_by_rect(geom, 0, 0, extent, extent)
+
+
 def tile_rows(tile_id: int, data: bytes, columns: dict[str, list]) -> None:
     _, x, y = tileid_to_zxy(tile_id)
     tile = mapbox_vector_tile.decode(gzip.decompress(data), default_options={"y_coord_down": True})
@@ -172,8 +186,7 @@ def tile_rows(tile_id: int, data: bytes, columns: dict[str, list]) -> None:
             unknown = props.keys() - allowed
             if unknown:
                 raise RuntimeError(f"{layer} に知らない属性 {sorted(unknown)}（タイル {ZOOM}/{x}/{y}）")
-            # タイルの外にはみ出した部分（隣のタイルと重なる部分）を切り落とす
-            geom = shapely.clip_by_rect(shape(feature["geometry"]), 0, 0, extent, extent)
+            geom = clip_to_tile(shape(feature["geometry"]), extent)
             if geom.is_empty:
                 continue
             geom = shapely.transform(geom, to_lonlat(x, y, extent))
@@ -210,7 +223,12 @@ def convert(source: str, bbox: tuple[float, float, float, float] | None) -> None
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(convert_chunk, source, c, feature_dir / f"part-{i:05d}.parquet") for i, c in todo]
         for done, future in enumerate(futures, 1):
-            rows = future.result()
+            try:
+                rows = future.result()
+            except BaseException:
+                # 待っている塊を取り消して、すぐ止める（with を抜けるときは既定で全部の塊を待つ）
+                pool.shutdown(wait=True, cancel_futures=True)
+                raise
             if done % 50 == 0 or done == len(futures):
                 logger.info(f"  {done:,}/{len(futures):,}（直近 {rows:,} 行）")
 
@@ -264,7 +282,7 @@ def download_features(previous: dict | None) -> dict:
     current = head(PMTILES_URL)
     # _done には変換した範囲（全国なら空）を書く。範囲だけを試したあとの全国の実行は取り直す
     scope = os.environ.get("BASE_MAP_BBOX", "")
-    if previous and previous["etag"] == current["etag"] and done.exists() and done.read_text() == scope:
+    if previous and current["etag"] and previous["etag"] == current["etag"] and done.exists() and done.read_text() == scope:
         logger.info("  skip (PMTiles の ETag が前回と同じで、変換済み)")
         return previous
     if bbox:
@@ -282,7 +300,7 @@ def download_features(previous: dict | None) -> dict:
         pending = local.with_suffix(".json")
         record = json.loads(pending.read_text()) if pending.exists() and local.exists() else None
         # 変換の途中で止まったときは、同じ PMTiles なら取り直さず、書き終えた Parquet の続きから変換する
-        if not record or record["etag"] != current["etag"]:
+        if not record or not current["etag"] or record["etag"] != current["etag"]:
             shutil.rmtree(feature_dir, ignore_errors=True)
             logger.info(f"  downloading {PMTILES_URL}...")
             record = download(PMTILES_URL, local)
