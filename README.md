@@ -1,6 +1,6 @@
 # 国土地理院
 
-国土地理院が公開する、全国の指定緊急避難場所・指定避難所の位置と対応する災害、全国・都道府県・市区町村の面積の推移、自然災害伝承碑の位置と伝承内容、日本の主な山岳の標高を、SQL で検索・集計できるテーブルにしたデータセットです。
+国土地理院が公開する、全国の指定緊急避難場所・指定避難所の位置と対応する災害、全国・都道府県・市区町村の面積の推移、自然災害伝承碑の位置と伝承内容、日本の主な山岳の標高と、地図の地物（道路縁・道路中心線・建物・水涯線・等高線・行政界・注記など）の形を、SQL で検索・集計できるテーブルにしたデータセットです。
 
 ## 出典と利用条件
 
@@ -10,8 +10,10 @@
 | [全国都道府県市区町村別面積調](https://www.gsi.go.jp/KOKUJYOHO/MENCHO-title.htm)（[過去の面積調](https://www.gsi.go.jp/KOKUJYOHO/OLD-MENCHO-title.htm)） | `main.municipality_area` |
 | [自然災害伝承碑データ](https://www.gsi.go.jp/bousaichiri/denshouhi_datainfo.html) | `main.disaster_lore_monument` |
 | [日本の主な山岳標高](https://www.gsi.go.jp/kihonjohochousa/kihonjohochousa41139.html) | `main.mountain` |
+| [国土地理院最適化ベクトルタイル](https://github.com/gsi-cyberjapan/optimal_bvmap) | `base_map` スキーマのテーブル |
 
 - [国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)（公共データ利用規約 PDL 1.0）に従います。出典を明記すれば商用利用を含めて利用できます
+- 最適化ベクトルタイルは基本測量成果ではありません（配布元の説明による）。出典は「国土地理院最適化ベクトルタイル」と書きます
 
 ## テーブル
 
@@ -23,6 +25,9 @@
 | `main.disaster_lore_monument` | 自然災害伝承碑。過去の津波・洪水・火山災害・土砂災害などを伝える石碑やモニュメント |
 | `main.mountain` | 日本の主な山岳の山頂の位置と標高。1 行が 1 つの山頂 |
 | `main.source_file` | 取得したファイル（CSV・ZIP）。1 行が 1 つのファイル |
+| `base_map.<レイヤー>` | 地図の地物。テーブルはタイルのレイヤーごと（下の「地図の地物」） |
+| `base_map.code` | 地物種別コード・注記分類コードの名前 |
+| `base_map.source_file` | 取り込みで取得したファイル（PMTiles とコード一覧） |
 
 ## 使い方
 
@@ -147,9 +152,50 @@ ORDER BY monuments DESC;
 
 - 都道府県をまたぐ山は 1 行で、県ごとには分かれていません。県で絞るときは `list_contains(prefecture_names, '長野県')` を使います
 
+## 地図の地物
+
+国土地理院最適化ベクトルタイル（全国 1 ファイルの PMTiles）のうち、最も詳しいズームレベル 16 のタイルをすべて読み、地物を経緯度の形にしたものです。元は数値地図（国土基本情報）の地図情報で、縮尺レベル 25000 か 2500 かは地域で違います。
+
+- 1 行は 1 つの地物の、ズームレベル 16 のタイル（約 600m 角）1 枚に入る部分です。タイルの境界をまたぐ道路や建物は、タイルごとの行に分かれています。形は境界で切ってあるので、隣のタイルの行と重なりません
+- タイルの地物には ID が無いので、行は tile_x・tile_y・feature_index（タイルの中の順番）で区別します。配布元がタイルを作り直すと変わります
+- 配布元は試験公開としていて、URL・データ構造・属性が変わることがあります
+
+| テーブル | タイルのレイヤー | 内容 |
+| --- | --- | --- |
+| `road_edge` | RdEdg | 道路縁 |
+| `road` | RdCL | 道路中心線（道路の分類・幅員の区分・有料区分） |
+| `road_component` | RdCompt | トンネル内の道路・分離帯 |
+| `building` | BldA | 建築物の外形 |
+| `railway` | RailCL | 鉄道中心線（地下・橋などの状態、事業者の種類、単線・複線） |
+| `rail_track` | RailTrCL | 軌道の中心線 |
+| `water_line` | WL | 水涯線 |
+| `water_area` | WA | 水域 |
+| `coastline` | Cstline | 海岸線 |
+| `river` | RvrCL | 河川中心線（一条河川・人工水路・用水路） |
+| `water_structure_line` / `water_structure_area` | WStrL / WStrA | ダム・桟橋・せき・水門・滝 |
+| `water_symbol_line` | WRltLine | 航路・流水方向 |
+| `contour` | Cntr | 等高線（標高） |
+| `isobath` | Isbt | 湖池の等深線（水深） |
+| `terrain_line` / `terrain_area` | TpgphLine / TpgphArea | 崖・岩などの地形の線、湿地・万年雪・砂礫地 |
+| `structure_line` / `structure_area` | StrctLine / StrctArea | 高塔・坑口、巨大構造物・タンク |
+| `admin_boundary` | AdmBdry | 行政区画界線 |
+| `admin_area` | AdmArea | 行政区画 |
+| `special_area_boundary` | SpcfArea | 特定地区界 |
+| `power_line` | PwrTrnsmL | 送電線 |
+| `annotation` | Anno | 注記（地名・施設名・標高値など） |
+
+美濃市役所のあたり 300m 四方の道路縁を出す:
+
+```sql
+SELECT type, subtype, geometry
+FROM gsi.base_map.road_edge
+WHERE ST_Intersects(geometry, ST_MakeEnvelope(136.9060, 35.5434, 136.9093, 35.5461));
+```
+
 ## 更新
 
 ```bash
 uv sync
-bash scripts/build.sh
+bash scripts/build.sh                       # main だけ（毎月の Sync と同じ）
+SYNC_MODE=base_map bash scripts/build.sh    # 地図の地物（手元で作る）
 ```
