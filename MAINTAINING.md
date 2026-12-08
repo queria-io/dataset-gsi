@@ -13,9 +13,9 @@ bash scripts/build.sh
 
 最適化ベクトルタイルの PMTiles は全国で約 17GB あり、GitHub のランナーのディスクに収まらないので、Sync では作らない（`SYNC_MODE` が空なら main だけ）。手元で `SYNC_MODE=base_map bash scripts/build.sh` を流す。作らなかったスキーマのテーブルは公開中のバージョンのまま残る。
 
-- PMTiles を `data/base_map/raw/` に取り、ズームレベル 16 のタイル（約 216 万枚）を 2,000 枚ずつ並列に読んで `data/base_map/feature/part-NNNNN.parquet` に書く。変換を終えたら PMTiles は消す
+- PMTiles を `data/base_map/raw/` に取り、ズームレベル 16 のタイル（約 216 万枚）を 500 枚ずつ並列に読んで `data/base_map/feature/part-NNNNN.parquet` に書く。変換を終えたら PMTiles は消す
 - 途中で止まったら、もう一度流すと同じ PMTiles なら取り直さず、書き終えた Parquet の続きから変換する
 - 前回の取得と ETag が同じで変換済みなら、取得も変換もしない
-- 並列の数は `BASE_MAP_WORKERS`（既定は CPU の数）。1 タイル 30ms 前後
+- 並列の数は `BASE_MAP_WORKERS`（既定は CPU の半分、最大 8）。1 タイル 30ms 前後。塊は 500 タイルで、都市部の塊は 1 プロセスで数 GB 使う。塊の大きさを変えたら `data/base_map/feature/` を消してから流す
 - 全国を取らずに試すときは `BASE_MAP_BBOX=136.89,35.53,136.93,35.56`（経度,緯度,経度,緯度）で、その範囲のタイルだけを部分取得する。このとき source_file の sha256 は空になる
 - 知らないレイヤー・属性がタイルにあると止まる。配布元が試験公開で、属性が変わることがある。`pipelines/base_map.py` の `LAYERS` と stg・mart を直す

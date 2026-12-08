@@ -5,7 +5,7 @@
 地物の種類の名前は「注記分類コード・地物種別コード一覧」（Excel）から取る。
 
 1. PMTiles を data/base_map/raw/ に取得する（前回と ETag が同じで、変換済みなら取り直さない）
-2. ズームレベル 16 のタイルを 2,000 枚ずつ並列に読み、data/base_map/feature/part-NNNNN.parquet に書く
+2. ズームレベル 16 のタイルを 500 枚ずつ並列に読み、data/base_map/feature/part-NNNNN.parquet に書く
 3. 地物種別コードの一覧を data/base_map/code.parquet に書く
 4. 取得の記録を data/base_map/source_file.parquet に書く
 
@@ -46,7 +46,8 @@ PAGE_URL = "https://github.com/gsi-cyberjapan/optimal_bvmap"
 PMTILES_URL = "https://cyberjapandata.gsi.go.jp/xyz/optimal_bvmap-v1/optimal_bvmap-v1.pmtiles"
 CODES_URL = "https://maps.gsi.go.jp/help/pdf/vector/optbv_featurecodes.xlsx"
 ZOOM = 16
-CHUNK = 2000
+# 都市部のタイルは 1 枚に数千の地物がある。1 塊の行を Python のリストに持つので、塊を小さくしてメモリを抑える
+CHUNK = 500
 OUT = Path("data/base_map")
 
 # レイヤーごとの属性（地物種別コード vt_code 以外）。知らないレイヤー・属性が来たら止める
@@ -219,7 +220,8 @@ def convert(source: str, bbox: tuple[float, float, float, float] | None) -> None
     chunks = [tiles[i : i + CHUNK] for i in range(0, len(tiles), CHUNK)]
     logger.info(f"  ズームレベル {ZOOM} のタイル {len(tiles):,} 枚を {len(chunks):,} 個に分けて読む")
     todo = [(i, c) for i, c in enumerate(chunks) if not (feature_dir / f"part-{i:05d}.parquet").exists()]
-    workers = int(os.environ.get("BASE_MAP_WORKERS") or os.cpu_count() or 1)
+    # 1 つのプロセスが都市部の塊で数 GB 使うことがあるので、既定は CPU の半分（最大 8）にする
+    workers = int(os.environ.get("BASE_MAP_WORKERS") or min(8, max(1, (os.cpu_count() or 2) // 2)))
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(convert_chunk, source, c, feature_dir / f"part-{i:05d}.parquet") for i, c in todo]
         for done, future in enumerate(futures, 1):
