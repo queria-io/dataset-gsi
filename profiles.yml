@@ -14,6 +14,10 @@ gsi:
       # ときにしか決められず、SET では変えられない
       config_options:
         custom_user_agent: "{{ env_var('QUERIA_USER_AGENT', '') }}"
+      # DuckDB が使うメモリの上限。手元の大きいビルド（base_map の数億行の並べ替え）で
+      # ほかの処理の分を残すときに DUCKDB_MEMORY_LIMIT=24GB のように絞る。超えた分はディスクに書き出す
+      settings:
+        memory_limit: "{{ env_var('DUCKDB_MEMORY_LIMIT', '80%') }}"
       extensions:
         - httpfs
         - ducklake
