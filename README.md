@@ -184,12 +184,16 @@ ORDER BY monuments DESC;
 | `power_line` | PwrTrnsmL | 送電線 |
 | `annotation` | Anno | 注記（地名・施設名・標高値など） |
 
+範囲で引くときは、tile_x・tile_y でも絞ると読む行グループが減って速くなります。経度 lng・緯度 lat のタイル番号は `tile_x = floor((lng + 180) / 360 * 65536)`、`tile_y = floor((1 - asinh(tan(radians(lat))) / pi()) / 2 * 65536)` です。
+
 美濃市役所のあたり 300m 四方の道路縁を出す:
 
 ```sql
 SELECT type, subtype, geometry
 FROM gsi.base_map.road_edge
-WHERE ST_Intersects(geometry, ST_MakeEnvelope(136.9060, 35.5434, 136.9093, 35.5461));
+WHERE tile_x BETWEEN 57690 AND 57691
+  AND tile_y BETWEEN 25836 AND 25837
+  AND ST_Intersects(geometry, ST_MakeEnvelope(136.9060, 35.5434, 136.9093, 35.5461));
 ```
 
 ## 更新
