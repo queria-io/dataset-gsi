@@ -1,6 +1,6 @@
 SELECT
     site_id,
-    muni_name,
+    muni_name AS prefecture_and_city,
     site_name,
     address,
     COALESCE(flood = '1', FALSE) AS for_flood,

@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: mart_land_areas
+    access: public
+    columns:
+      - name: survey_date
+        data_type: date
+      - name: area_code
+        data_type: varchar
+      - name: area_type
+        data_type: varchar
+      - name: prefecture
+        data_type: varchar
+      - name: county
+        data_type: varchar
+      - name: area_name
+        data_type: varchar
+      - name: area_km2
+        data_type: double
+      - name: is_reference_value
+        data_type: boolean
+      - name: note
+        data_type: varchar
+      - name: source_sha256
+        data_type: varchar
+        data_tests:
+          - not_null
+
+  - name: mart_mountains
+    access: public
+    columns:
+      - name: mountain_id
+        data_type: integer
+      - name: index_number
+        data_type: varchar
+      - name: mountain_index
+        data_type: integer
+      - name: mountain_name
+        data_type: varchar
+      - name: peak_name
+        data_type: varchar
+      - name: mountain_name_kana
+        data_type: varchar
+      - name: peak_name_kana
+        data_type: varchar
+      - name: elevation_m
+        data_type: integer
+      - name: point_type
+        data_type: varchar
+      - name: prefectures
+        data_type: varchar
+      - name: prefecture_list
+        data_type: varchar[]
+      - name: latitude
+        data_type: double
+      - name: longitude
+        data_type: double
+      - name: geometry
+        data_type: geometry
+      - name: source_sha256
+        data_type: varchar
+        data_tests:
+          - not_null
+
+  - name: mart_source_file
+    access: public
+    columns:
+      - name: url
+        data_type: varchar
+      - name: page_url
+        data_type: varchar
+      - name: sha256
+        data_type: varchar
+      - name: bytes
+        data_type: bigint
+      - name: media_type
+        data_type: varchar
+      - name: retrieved_at
+        data_type: timestamp with time zone
+      - name: etag
+        data_type: varchar
+      - name: last_modified
+        data_type: varchar

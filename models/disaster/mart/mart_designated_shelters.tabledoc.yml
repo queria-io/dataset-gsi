@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 指定避難所
-description: |-
-  全国の指定避難所（災害対策基本法第49条の7）の位置と受入対象者です。
+title:
+  ja: 指定避難所
+  en: Designated shelters
+description:
+  ja: |-
+    全国の指定避難所（災害対策基本法第 49 条の 7）の位置と受入対象者です。
 
-  - 緯度・経度が欠損する行は除いています
-  - site_id の 2〜6 文字目が市区町村コード（5 桁）です
+    - 緯度・経度が欠損している行は除いています
+    - site_id の 2〜6 文字目が市区町村コード（5 桁）です
+  en: |-
+    Locations of designated shelters nationwide (Article 49-7 of the Disaster Countermeasures Basic Act) and the people each shelter accepts.
+
+    - Rows with a missing latitude or longitude are excluded.
+    - Characters 2 to 6 of site_id are the municipality code (5 digits).
 topics:
   - 防災
   - 避難場所
@@ -17,7 +25,7 @@ columns:
   - name: site_id
     title: 共通ID
     description: 市区町村コードを含む指定避難所の共通ID
-  - name: muni_name
+  - name: prefecture_and_city
     title: 都道府県名及び市町村名
   - name: site_name
     title: 施設・場所名

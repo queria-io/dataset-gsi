@@ -31,8 +31,8 @@ SELECT
         WHEN is_national THEN NULL
         -- 北海道(市部) → 北海道
         ELSE regexp_replace(prefecture, '\(.*\)$', '')
-    END AS prefecture_name,
-    NULLIF(county, '') AS county_name,
+    END AS prefecture,
+    NULLIF(county, '') AS county,
     CASE
         WHEN is_national THEN '全国'
         WHEN code IS NULL AND municipality = '' THEN prefecture

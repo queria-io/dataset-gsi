@@ -6,10 +6,10 @@
 
 | 原典 | テーブル |
 | --- | --- |
-| [指定緊急避難場所データ](https://www.gsi.go.jp/bousaichiri/hinanbasho.html)（[全国データ配信](https://hinanmap.gsi.go.jp/)） | `main.emergency_evacuation_site`・`main.designated_shelter` |
-| [全国都道府県市区町村別面積調](https://www.gsi.go.jp/KOKUJYOHO/MENCHO-title.htm)（[過去の面積調](https://www.gsi.go.jp/KOKUJYOHO/OLD-MENCHO-title.htm)） | `main.municipality_area` |
-| [自然災害伝承碑データ](https://www.gsi.go.jp/bousaichiri/denshouhi_datainfo.html) | `main.disaster_lore_monument` |
-| [日本の主な山岳標高](https://www.gsi.go.jp/kihonjohochousa/kihonjohochousa41139.html) | `main.mountain` |
+| [指定緊急避難場所データ](https://www.gsi.go.jp/bousaichiri/hinanbasho.html)（[全国データ配信](https://hinanmap.gsi.go.jp/)） | `disaster.emergency_evacuation_sites`・`disaster.designated_shelters` |
+| [全国都道府県市区町村別面積調](https://www.gsi.go.jp/KOKUJYOHO/MENCHO-title.htm)（[過去の面積調](https://www.gsi.go.jp/KOKUJYOHO/OLD-MENCHO-title.htm)） | `geography.land_areas` |
+| [自然災害伝承碑データ](https://www.gsi.go.jp/bousaichiri/denshouhi_datainfo.html) | `disaster.lore_monuments` |
+| [日本の主な山岳標高](https://www.gsi.go.jp/kihonjohochousa/kihonjohochousa41139.html) | `geography.mountains` |
 | [国土地理院最適化ベクトルタイル](https://github.com/gsi-cyberjapan/optimal_bvmap) | `base_map` スキーマのテーブル |
 
 - [国土地理院コンテンツ利用規約](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html)（公共データ利用規約 PDL 1.0）に従います。出典を明記すれば商用利用を含めて利用できます
@@ -19,12 +19,12 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `main.emergency_evacuation_site` | 指定緊急避難場所。切迫した災害の危険から命を守るために避難する場所で、市区町村が災害種別ごとに指定します |
-| `main.designated_shelter` | 指定避難所。災害で住居を失った場合などに一定期間滞在して生活する施設です |
-| `main.municipality_area` | 全国・都道府県・郡・市区町村・政令市の区の面積。1 行が 1 地域 × 1 時点 |
-| `main.disaster_lore_monument` | 自然災害伝承碑。過去の津波・洪水・火山災害・土砂災害などを伝える石碑やモニュメント |
-| `main.mountain` | 日本の主な山岳の山頂の位置と標高。1 行が 1 つの山頂 |
-| `main.source_file` | 取得したファイル（CSV・ZIP）。1 行が 1 つのファイル |
+| `disaster.emergency_evacuation_sites` | 指定緊急避難場所。切迫した災害の危険から命を守るために避難する場所で、市区町村が災害種別ごとに指定します |
+| `disaster.designated_shelters` | 指定避難所。災害で住居を失った場合などに一定期間滞在して生活する施設です |
+| `geography.land_areas` | 全国・都道府県・郡・市区町村・政令市の区の面積。1 行が 1 地域 × 1 時点 |
+| `disaster.lore_monuments` | 自然災害伝承碑。過去の津波・洪水・火山災害・土砂災害などを伝える石碑やモニュメント |
+| `geography.mountains` | 日本の主な山岳の山頂の位置と標高。1 行が 1 つの山頂 |
+| `geography.source_file` | 取得したファイル（CSV・ZIP）。1 行が 1 つのファイル |
 | `base_map.<レイヤー>` | 地図の地物。テーブルはタイルのレイヤーごと（下の「地図の地物」） |
 | `base_map.code` | 地物種別コード・注記分類コードの名前 |
 | `base_map.source_file` | 取り込みで取得したファイル（PMTiles とコード一覧） |
@@ -35,7 +35,7 @@
 
 ```sql
 SELECT count(*) AS sites
-FROM gsi.main.emergency_evacuation_site
+FROM gsi.disaster.emergency_evacuation_sites
 WHERE substr(site_id, 2, 5) = '13212' AND for_flood;
 ```
 
@@ -43,7 +43,7 @@ WHERE substr(site_id, 2, 5) = '13212' AND for_flood;
 
 ```sql
 SELECT survey_date, area_km2
-FROM gsi.main.municipality_area
+FROM gsi.geography.land_areas
 WHERE area_code = '13212'
 ORDER BY survey_date;
 ```
@@ -51,8 +51,8 @@ ORDER BY survey_date;
 津波を伝える伝承碑を申請した市区町村ごとに数える:
 
 ```sql
-SELECT municipality_code, count(*) AS monuments
-FROM gsi.main.disaster_lore_monument
+SELECT city_code, count(*) AS monuments
+FROM gsi.disaster.lore_monuments
 WHERE is_tsunami
 GROUP BY ALL
 ORDER BY monuments DESC;
@@ -62,10 +62,10 @@ ORDER BY monuments DESC;
 
 市区町村が提供したデータを国土地理院が全国で統合した CSV です。市区町村からの報告に基づいて随時更新されます。位置は経度・緯度のポイント（JGD2011、EPSG:6668 相当）で、緯度・経度が欠損する行は除いています。
 
-`main.emergency_evacuation_site` の列:
+`disaster.emergency_evacuation_sites` の列:
 
 - site_id: 共通ID（市区町村コードを含む）
-- muni_name: 都道府県名及び市町村名
+- prefecture_and_city: 都道府県名及び市町村名
 - site_name: 施設・場所名
 - address: 住所
 - for_flood / for_landslide / for_storm_surge / for_earthquake / for_tsunami / for_large_fire / for_inland_flooding / for_volcano: 対応災害種別（洪水 / 崖崩れ・土石流・地滑り / 高潮 / 地震 / 津波 / 大規模な火事 / 内水氾濫 / 火山現象）
@@ -73,12 +73,12 @@ ORDER BY monuments DESC;
 - latitude / longitude: 緯度・経度
 - geometry: 避難場所ポイント（EPSG:6668 / JGD2011）
 - note: 備考
-- source_sha256: この行を読んだ CSV の SHA-256。`main.source_file` の sha256 と結合すると、取得した URL と日時を確認できます
+- source_sha256: この行を読んだ CSV の SHA-256。`geography.source_file` の sha256 と結合すると、取得した URL と日時を確認できます
 
-`main.designated_shelter` の列:
+`disaster.designated_shelters` の列:
 
 - site_id: 共通ID（市区町村コードを含む）
-- muni_name: 都道府県名及び市町村名
+- prefecture_and_city: 都道府県名及び市町村名
 - site_name: 施設・場所名
 - address: 住所
 - same_address_as_evacuation_site: 指定緊急避難場所との住所同一
@@ -89,7 +89,7 @@ ORDER BY monuments DESC;
 - note: 備考
 - source_sha256: この行を読んだ CSV の SHA-256
 
-`main.source_file` は取得したファイルの一覧です。1 行が 1 つのファイルで、URL・掲載ページ・sha256・取得日時を持ちます。どのテーブルも各行に、その行を読んだファイルの `source_sha256` を持ちます。
+`geography.source_file` は取得したファイルの一覧です。1 行が 1 つのファイルで、URL・掲載ページ・sha256・取得日時を持ちます。どのテーブルも各行に、その行を読んだファイルの `source_sha256` を持ちます。
 
 ## 面積
 
@@ -98,8 +98,8 @@ ORDER BY monuments DESC;
 - survey_date: 時点
 - area_code: 標準地域コード（5桁。全国・都道府県の内訳・市区町村外の行は NULL）
 - area_type: 地域の種別（全国 / 都道府県 / 都道府県の内訳 / 郡・支庁等 / 市区町村 / 政令市の区 / 市区町村外）
-- prefecture_name: 都道府県名
-- county_name: 郡・支庁・振興局等
+- prefecture: 都道府県名
+- county: 郡・支庁・振興局等
 - area_name: 地域名（政令市の区は「札幌市中央区」の形）
 - area_km2: 面積（k㎡。公表単位ごとに小数第三位を四捨五入）
 - is_reference_value: 参考値（境界未定部を持ち、面積が便宜上の概算であれば TRUE）
@@ -115,7 +115,7 @@ ORDER BY monuments DESC;
 市区町村からの申請に基づいて地理院地図に掲載された碑です。地理院地図に載っている碑の写真は含みません。
 
 - monument_id: ID（先頭5桁が掲載を申請した市区町村のコード）
-- municipality_code: 掲載を申請した市区町村のコード（5桁。碑の所在地の市区町村と違うことがある）
+- city_code: 掲載を申請した市区町村のコード（5桁。碑の所在地の市区町村と違うことがある）
 - monument_name: 碑名
 - erected_year_label: 建立年（原文。「不明」「1940頃」なども含む）
 - erected_year: 建立年（原文が西暦4桁のときだけ。それ以外は NULL）
@@ -132,7 +132,7 @@ ORDER BY monuments DESC;
 - source_sha256: この行を読んだ ZIP の SHA-256
 
 - 掲載は市区町村の申請によるため、碑が無い市区町村と申請していない市区町村は区別できません
-- `municipality_code` は申請した市区町村のコードで、碑の所在地と違うことがあります（宮古市のコードで所在地が山田町の碑があります）。所在地で数えるときは `address` も確認してください
+- `city_code` は申請した市区町村のコードで、碑の所在地と違うことがあります（宮古市のコードで所在地が山田町の碑があります）。所在地で数えるときは `address` も確認してください
 - 同じ災害でも碑ごとに災害名の表記が違うことがあります。災害で集計するときは `disaster_name` の完全一致に頼らず、`disaster_type` や `is_*` の列を使ってください
 
 ## 日本の主な山岳標高
@@ -145,12 +145,12 @@ ORDER BY monuments DESC;
 - mountain_name_kana / peak_name_kana: 山名よみ / 山頂名よみ
 - elevation_m: 標高（m、整数）
 - point_type: 標高の出どころ（三角点・標高点・測定点）
-- prefectures / prefecture_names: 都道府県（複数にまたがる山は空白区切りの文字列 / リスト）
+- prefectures / prefecture_list: 都道府県（複数にまたがる山は空白区切りの文字列 / リスト）
 - latitude / longitude: 緯度・経度
 - geometry: 山頂ポイント
 - source_sha256: この行を読んだ CSV の SHA-256
 
-- 都道府県をまたぐ山は 1 行で、県ごとには分かれていません。県で絞るときは `list_contains(prefecture_names, '長野県')` を使います
+- 都道府県をまたぐ山は 1 行で、県ごとには分かれていません。県で絞るときは `list_contains(prefecture_list, '長野県')` を使います
 
 ## 地図の地物
 
@@ -200,6 +200,6 @@ WHERE tile_x BETWEEN 57690 AND 57691
 
 ```bash
 uv sync
-bash scripts/build.sh                       # main だけ（毎月の Sync と同じ）
+bash scripts/build.sh                       # disaster と geography のスキーマだけ（毎月の Sync と同じ）
 SYNC_MODE=base_map bash scripts/build.sh    # 地図の地物（手元で作る）
 ```

@@ -3,7 +3,7 @@
 -- 指定避難所の位置（ポイント）
 SELECT
     site_id,
-    muni_name,
+    prefecture_and_city,
     site_name,
     address,
     same_address_as_evacuation_site,

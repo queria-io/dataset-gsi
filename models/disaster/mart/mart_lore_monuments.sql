@@ -3,7 +3,7 @@
 -- 自然災害伝承碑の位置（ポイント）
 SELECT
     monument_id,
-    municipality_code,
+    city_code,
     monument_name,
     erected_year_label,
     erected_year,

@@ -10,7 +10,7 @@ SELECT
     elevation_m::INTEGER AS elevation_m,
     point_type,
     prefectures,
-    string_split(prefectures, ' ') AS prefecture_names,
+    string_split(prefectures, ' ') AS prefecture_list,
     latitude::DOUBLE AS latitude,
     longitude::DOUBLE AS longitude,
     source_path
