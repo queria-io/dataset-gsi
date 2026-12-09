@@ -77,8 +77,10 @@ spatial_coverage:
   - JP
 update_frequency: irregular
 schemas:
-  - name: main
-    title: メイン
+  - name: disaster
+    title: 防災
+  - name: geography
+    title: 地理
   - name: base_map
     title: 地図の地物
     description: 国土地理院最適化ベクトルタイルの地物。1 テーブルが 1 つのレイヤー

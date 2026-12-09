@@ -24,9 +24,9 @@ columns:
   - name: area_type
     title: 地域の種別
     description: 地域の種別（全国／都道府県／都道府県の内訳／郡・支庁等／市区町村／政令市の区／市区町村外）
-  - name: prefecture_name
+  - name: prefecture
     title: 都道府県名
-  - name: county_name
+  - name: county
     title: 郡・支庁・振興局等
   - name: area_name
     title: 地域名

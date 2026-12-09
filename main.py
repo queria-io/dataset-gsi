@@ -4,7 +4,7 @@
 空なら main だけを作る。選ばなかったスキーマのテーブルは、公開中のバージョンのまま残る
 （shared/scripts/build-fdl.sh は公開中のカタログを clone してから作る）。
 
-- main: 指定緊急避難場所・指定避難所、面積調、自然災害伝承碑、山岳標高（どれも小さい CSV）
+- main: disaster（指定緊急避難場所・指定避難所・自然災害伝承碑）と geography（面積調・山岳標高）のスキーマ（どれも小さい CSV）
 - base_map: 最適化ベクトルタイル（PMTiles は全国で約 17GB。GitHub のランナーのディスクに収まらないので、手元で作る）
 
 例: SYNC_MODE=base_map scripts/build.sh
@@ -42,6 +42,12 @@ DOWNLOADS = {
     "base_map": download_base_map,
 }
 
+# SYNC_MODE の名前ごとに dbt で作るスキーマ（models/ のフォルダ名）
+SCHEMAS = {
+    "main": ["disaster", "geography"],
+    "base_map": ["base_map"],
+}
+
 
 def schemas() -> list[str]:
     names = [s.strip() for s in os.environ.get("SYNC_MODE", "").split(",") if s.strip()] or ["main"]
@@ -54,7 +60,7 @@ def schemas() -> list[str]:
 def dbt_build(names: list[str]) -> None:
     dbt = dbtRunner()
     # models/<スキーマ>/ のフォルダで選ぶ
-    select = ["--select", *(f"path:models/{name}" for name in names)]
+    select = ["--select", *(f"path:models/{schema}" for name in names for schema in SCHEMAS[name])]
     for command in (["deps"], ["build", *select], ["docs", "generate"]):
         if not dbt.invoke(command).success:
             raise SystemExit(f"dbt {' '.join(command)} failed")

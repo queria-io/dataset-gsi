@@ -1,8 +1,6 @@
 {# 国土地理院 全国都道府県市区町村別面積調（CSV を縦持ちにしたもの。pipelines/area.py が作る）
    https://www.gsi.go.jp/KOKUJYOHO/OLD-MENCHO-title.htm#csv #}
 
-{{ config(materialized='table') }}
-
 select *
 from read_csv(
     'data/municipality_area.csv',

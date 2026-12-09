@@ -42,7 +42,7 @@ columns:
   - name: prefectures
     title: 都道府県
     description: 山頂のある都道府県。複数にまたがるときは空白区切り（例 山梨県 静岡県）
-  - name: prefecture_names
+  - name: prefecture_list
     title: 都道府県（リスト）
     description: prefectures を空白で分けたリスト。list_contains で都道府県を絞れる
   - name: latitude

@@ -12,7 +12,7 @@ SELECT
     elevation_m,
     point_type,
     prefectures,
-    prefecture_names,
+    prefecture_list,
     latitude,
     longitude,
     ST_Point(longitude, latitude) AS geometry,

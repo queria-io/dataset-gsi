@@ -17,7 +17,7 @@ columns:
   - name: site_id
     title: 共通ID
     description: 市区町村コードを含む指定緊急避難場所の共通ID
-  - name: muni_name
+  - name: prefecture_and_city
     title: 都道府県名及び市町村名
   - name: site_name
     title: 施設・場所名

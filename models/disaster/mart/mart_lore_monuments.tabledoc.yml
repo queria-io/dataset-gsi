@@ -18,7 +18,7 @@ columns:
   - name: monument_id
     title: ID
     description: 伝承碑の ID（例 01202-001）。先頭 5 桁は申請した市区町村のコード
-  - name: municipality_code
+  - name: city_code
     title: 市区町村コード
     description: 掲載を申請した市区町村のコード（5 桁）。所在地の市区町村と違うことがある
     entity: city

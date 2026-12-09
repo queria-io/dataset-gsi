@@ -1,6 +1,6 @@
 SELECT
     monument_id,
-    LEFT(monument_id, 5) AS municipality_code,
+    LEFT(monument_id, 5) AS city_code,
     monument_name,
     erected_year AS erected_year_label,
     CASE WHEN regexp_matches(erected_year, '^[0-9]{4}$') THEN erected_year::INTEGER END AS erected_year,

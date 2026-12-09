@@ -10,11 +10,18 @@ clean-targets: ["target", "dbt_packages"]
 models:
   gsi:
     +database: gsi
-    main:
+    disaster:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+    geography:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
       mart:
         +materialized: table
     base_map:
@@ -28,3 +35,6 @@ models:
       # 地図の範囲で引くので、行グループを 16,384 行にする。1 行が平均 60 バイト前後（zstd）なので 1 つ 1MB 前後。
       # 設定はスキーマに付く (dbt は __dbt_tmp に書いてから改名するので、テーブルに付けても効かない)
       +pre-hook: "{{ \"CALL gsi.set_option('parquet_row_group_size', 16384, schema => 'base_map')\" if target.name != 'ci' else '' }}"
+
+vars:
+  public_names: true

@@ -11,7 +11,7 @@ bash scripts/build.sh
 
 ## 地図の地物（base_map）
 
-最適化ベクトルタイルの PMTiles は全国で約 17GB あり、GitHub のランナーのディスクに収まらないので、Sync では作らない（`SYNC_MODE` が空なら main だけ）。手元で `SYNC_MODE=base_map bash scripts/build.sh` を流す。作らなかったスキーマのテーブルは公開中のバージョンのまま残る。
+最適化ベクトルタイルの PMTiles は全国で約 17GB あり、GitHub のランナーのディスクに収まらないので、Sync では作らない（`SYNC_MODE` が空なら main（disaster と geography のスキーマ）だけ）。手元で `SYNC_MODE=base_map bash scripts/build.sh` を流す。作らなかったスキーマのテーブルは公開中のバージョンのまま残る。
 
 - PMTiles を `data/base_map/raw/` に取り、ズームレベル 16 のタイル（約 216 万枚）を 500 枚ずつ並列に読んで `data/base_map/feature/part-NNNNN.parquet` に書く。変換を終えたら PMTiles は消す
 - 途中で止まったら、もう一度流すと同じ PMTiles なら取り直さず、書き終えた Parquet の続きから変換する
