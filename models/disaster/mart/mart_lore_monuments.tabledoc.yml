@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 自然災害伝承碑
-description: |-
-  全国の自然災害伝承碑の位置と、碑が伝える災害・伝承内容です。
+title:
+  ja: 自然災害伝承碑
+  en: Natural disaster commemorative monuments
+description:
+  ja: |-
+    全国の自然災害伝承碑の位置と、碑が伝える災害・伝承内容です。
 
-  - 掲載は市区町村の申請によるため、碑が無い市区町村と申請していない市区町村は区別できません
-  - 同じ災害でも碑ごとに災害名の表記が違うことがあります
+    - 掲載は市区町村の申請によるため、碑が無い市区町村と、申請していない市区町村を区別できません
+    - 同じ災害でも、碑によって災害名の表記が異なることがあります
+  en: |-
+    Locations of natural disaster commemorative monuments nationwide, with the disaster each monument records and its lore.
+
+    - Monuments are listed only when a municipality applies, so a municipality without monuments cannot be distinguished from one that has not applied.
+    - The disaster name can be written differently on different monuments for the same disaster.
 topics:
   - 防災
   - 自然災害伝承碑
