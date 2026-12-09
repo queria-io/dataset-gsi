@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 全国都道府県市区町村別面積
-description: |-
-  全国・都道府県・郡・市区町村・政令市の区の面積（k㎡）を、2014 年 10 月 1 日時点から時点ごとに持ちます。1 行が 1 地域 × 1 時点です。
+title:
+  ja: 全国都道府県市区町村別面積
+  en: Land area by prefecture and municipality
+description:
+  ja: |-
+    全国・都道府県・郡・市区町村・政令市の区の面積（k㎡）を、2014 年 10 月 1 日時点以降の時点ごとに収録しています。1 行が 1 地域の 1 時点です。
 
-  - 政令市とその区、都道府県とその内訳は別の行です。合計するときは area_type で絞ってください
-  - 境界未定部を持つ地域の面積は概算で、is_reference_value が TRUE です
+    - 政令市とその区、都道府県とその内訳は別の行です。合計するときは area_type で絞り込んでください
+    - 境界未定部を持つ地域の面積は概算で、is_reference_value が TRUE です
+  en: |-
+    Land area (km²) of Japan as a whole, prefectures, counties, municipalities, and wards of designated cities, at each reference date from October 1, 2014. Each row is one area at one reference date.
+
+    - A designated city and its wards, and a prefecture and its components, are separate rows. Filter by area_type before summing.
+    - The area of a region with undetermined boundaries is approximate, and is_reference_value is TRUE.
 topics:
   - 面積
   - 市区町村

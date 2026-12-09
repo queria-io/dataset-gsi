@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 取得したファイル
-description: |-
-  最適化ベクトルタイルの取り込みで取得したファイルの一覧です。1 行が 1 つのファイルで、全国の PMTiles と地物種別コードの一覧（Excel）の 2 行です。
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    最適化ベクトルタイルの取り込みで取得したファイルの一覧です。1 行が 1 つのファイルで、全国の PMTiles と地物種別コードの一覧（Excel）の 2 行です。
 
-  - 各テーブルの source_sha256 が、この表の sha256 に当たります
-  - ファイル本体は保存していません。url から取得し直せます
+    - 各テーブルの source_sha256 は、このテーブルの sha256 に対応します
+    - ファイル本体は保存していません。url から再取得できます
+  en: |-
+    A list of the files downloaded when importing the optimized vector tiles. Each row is one file; there are two rows, the nationwide PMTiles file and the list of feature type codes (Excel).
+
+    - The source_sha256 column of each table corresponds to sha256 in this table.
+    - The files themselves are not stored. They can be downloaded again from url.
 topics:
   - 国土地理院
   - 取得ファイル

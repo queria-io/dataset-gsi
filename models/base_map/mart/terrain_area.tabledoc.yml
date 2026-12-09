@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地形表記面
-description: |-
-  国土地理院最適化ベクトルタイルのレイヤー TpgphArea です。湿地・万年雪・砂礫地の面です。1 行が 1 つの地物のうち、ズームレベル 16 のタイル 1 枚に入る部分です。
+title:
+  ja: 地形表記面
+  en: Terrain feature polygons
+description:
+  ja: |-
+    国土地理院最適化ベクトルタイルのレイヤー TpgphArea です。湿地・万年雪・砂礫地の面です。1 行は、1 つの地物のうちズームレベル 16 のタイル 1 枚に入る部分です。
 
-  - タイルの境界をまたぐ地物は、タイルごとの複数の行に分かれています。形は境界で切ってあり、隣のタイルの行と重なりません
-  - 縮尺レベル 25000 または 2500 の地図情報から作られていて、どちらかは地域で違います
-  - タイルの順（tile_x・tile_y の近いもの）に並べてあるので、範囲で絞り込むと速く読めます
+    - タイルの境界をまたぐ地物は、タイルごとの複数の行に分かれています。形はタイルの境界で切られていて、隣のタイルの行と重なりません
+    - 縮尺レベル 25000 または 2500 の地図情報から作られています。どちらになるかは地域によって異なります
+    - tile_x・tile_y が近い順に並んでいるので、範囲で絞り込むと速く読み込めます
+  en: |-
+    Layer TpgphArea of the GSI Optimized Vector Tile. Polygons of wetlands, perennial snow, and gravel land. Each row is the part of one feature that falls within one zoom level 16 tile.
+
+    - A feature that crosses a tile boundary is split into one row per tile. Shapes are clipped at the tile boundary and do not overlap the rows of neighboring tiles.
+    - Features are made from map information at scale level 25000 or 2500, and which of the two applies depends on the area.
+    - Rows are sorted by tile (nearby tile_x and tile_y are adjacent), so filtering by range reads quickly.
 topics:
   - 地図
   - 国土地理院

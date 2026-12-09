@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 地物種別コード
-description: |-
-  最適化ベクトルタイルの地物種別コード・注記分類コードと、その名前の一覧です。1 行が 1 つのレイヤーの 1 つのコードです。
+title:
+  ja: 地物種別コード
+  en: Feature type codes
+description:
+  ja: |-
+    最適化ベクトルタイルの地物種別コード・注記分類コードと、その名前の一覧です。1 行が 1 つのレイヤーの 1 つのコードです。
 
-  - 国土地理院の「注記分類コード・地物種別コード一覧」（Excel）から取っています
-  - 各テーブルの type・subtype は、この表の name・part をコードで引いたものです
-  - 一覧にはズームレベル 16 では使わないコード（都道府県名の注記など）も入っています
+    - 国土地理院の「注記分類コード・地物種別コード一覧」（Excel）から取り込んでいます
+    - 各テーブルの type・subtype は、コードを使ってこのテーブルの name・part を参照した値です
+    - ズームレベル 16 では使わないコード（都道府県名の注記など）も含まれています
+  en: |-
+    A list of the feature type codes and annotation classification codes of the optimized vector tiles, with their names. Each row is one code of one layer.
+
+    - The list is imported from the GSI "annotation classification code and feature type code list" (Excel).
+    - The type and subtype columns of each table are the name and part in this table, looked up by code.
+    - It also contains codes that are not used at zoom level 16 (such as annotations of prefecture names).
 topics:
   - 地図
   - コード

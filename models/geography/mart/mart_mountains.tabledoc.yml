@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の主な山岳標高
-description: |-
-  日本の主な山岳の山頂の位置と標高です。1行が1つの山頂で、同じ山に山頂が複数あるときは山頂ごとに行があります。山の数は mountain_index の種類数（1003）で数えます。
+title:
+  ja: 日本の主な山岳標高
+  en: Elevations of major mountains in Japan
+description:
+  ja: |-
+    日本の主な山岳の山頂の位置と標高です。1 行が 1 つの山頂で、同じ山に山頂が複数あるときは山頂ごとに行があります。山の数は、mountain_index の種類数（1003）で集計します。
 
-  - 標高は三角点・標高点・測定点のいずれかの値で、種別（point_type）で区別できます
-  - 都道府県をまたぐ山は、都道府県を空白区切りで並べた1行です。県ごとには分かれていません
+    - 標高は三角点・標高点・測定点のいずれかの値で、種別（point_type）で区別できます
+    - 都道府県をまたぐ山は、都道府県を空白で区切って並べた 1 行です。都道府県ごとの行には分かれていません
+  en: |-
+    Summit locations and elevations of major mountains in Japan. Each row is one summit; a mountain with several summits has one row per summit. Count mountains by the number of distinct mountain_index values (1003).
+
+    - The elevation is the value of a triangulation point, an elevation point, or a measurement point, which point_type distinguishes.
+    - A mountain that spans several prefectures is one row with the prefectures separated by spaces. It is not split by prefecture.
 topics:
   - 山岳
   - 標高
