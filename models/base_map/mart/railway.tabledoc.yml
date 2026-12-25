@@ -25,41 +25,93 @@ sources:
 primary_key: [tile_x, tile_y, feature_index]
 columns:
   - name: tile_x
-    title: タイルの x
-    description: 地物の部分が入っているズームレベル 16 のタイル（約 600m 角）の x
+    title:
+      ja: タイルの x
+      en: Tile x
+    description:
+      ja: 地物の部分が入っているズームレベル 16 のタイル（約 600m 角）の x
+      en: x of the zoom level 16 tile (about 600m square) containing the part of the feature
   - name: tile_y
-    title: タイルの y
-    description: 地物の部分が入っているズームレベル 16 のタイルの y
+    title:
+      ja: タイルの y
+      en: Tile y
+    description:
+      ja: 地物の部分が入っているズームレベル 16 のタイルの y
+      en: y of the zoom level 16 tile containing the part of the feature
   - name: feature_index
-    title: タイル内の番号
-    description: タイルの中でのそのレイヤーの地物の順番（0 から）。配布されるタイルが更新されると変わる
+    title:
+      ja: タイル内の番号
+      en: Index within tile
+    description:
+      ja: タイルの中でのそのレイヤーの地物の順番（0 から）。配布されるタイルが更新されると変わる
+      en: Order of the feature within its layer in the tile (starting from 0). Changes when the distributed tiles are updated
   - name: code
-    title: 地物種別コード
-    description: タイルの vt_code。名前は base_map.code にある
+    title:
+      ja: 地物種別コード
+      en: Feature type code
+    description:
+      ja: タイルの vt_code。名前は base_map.code にある
+      en: vt_code of the tile. The name is in base_map.code
   - name: type
-    title: 種別
-    description: 地物種別コードの名前
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 地物種別コードの名前
+      en: Name of the feature type code
   - name: subtype
-    title: 種別の細分
-    description: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+    title:
+      ja: 種別の細分
+      en: Subtype
+    description:
+      ja: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+      en: '"通常部" (ordinary section), "橋・高架" (bridge or elevated), "トンネル" (tunnel), and so on. NULL for codes without subdivisions'
   - name: rail_state
-    title: 鉄道の状態
-    description: 地下・橋・トンネル・駅部分など
+    title:
+      ja: 鉄道の状態
+      en: Railway status
+    description:
+      ja: 地下・橋・トンネル・駅部分など
+      en: '"地下" (underground), "橋" (bridge), "トンネル" (tunnel), "駅部分" (station section), and so on'
   - name: operator_type
-    title: 事業者の種類
-    description: JR・JR 以外・地下鉄・路面など
+    title:
+      ja: 事業者の種類
+      en: Operator type
+    description:
+      ja: JR・JR 以外・地下鉄・路面など
+      en: '"JR", "JR 以外" (non-JR), "地下鉄" (subway), "路面" (tramway), and so on'
   - name: tracks
-    title: 線路の数
-    description: 単線・複線以上・側線・駅部分など
+    title:
+      ja: 線路の数
+      en: Number of tracks
+    description:
+      ja: 単線・複線以上・側線・駅部分など
+      en: '"単線" (single track), "複線以上" (double track or more), "側線" (siding), "駅部分" (station section), and so on'
   - name: level
-    title: 階層順
-    description: 0〜4。重なった地物（高架の道路など）の上下の順
+    title:
+      ja: 階層順
+      en: Level order
+    description:
+      ja: 0〜4。重なった地物（高架の道路など）の上下の順
+      en: 0 to 4. Vertical order of overlapping features (such as elevated roads)
   - name: flag17
-    title: ズームレベル 17 の表示
-    description: 0 ズームレベル 16 だけで表示・1 16 と 17 の両方で表示・2 17 だけで表示。地理院地図で拡大したときの出し分けに使う値
+    title:
+      ja: ズームレベル 17 の表示
+      en: Display at zoom level 17
+    description:
+      ja: 0 ズームレベル 16 だけで表示・1 16 と 17 の両方で表示・2 17 だけで表示。地理院地図で拡大したときの出し分けに使う値
+      en: 0 shown only at zoom level 16, 1 shown at both 16 and 17, 2 shown only at 17. Value used to switch what is displayed when zooming in on GSI Maps
   - name: geometry
-    title: ジオメトリ
-    description: 地物のタイルの中の部分の形（経緯度 JGD2011）。タイルの境界で切ってある
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 地物のタイルの中の部分の形（経緯度 JGD2011）。タイルの境界で切ってある
+      en: Shape of the part of the feature within the tile (longitude and latitude, JGD2011). Cut at tile boundaries
   - name: source_sha256
-    title: 元のファイル
-    description: 取得した PMTiles の sha256。base_map.source_file の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 取得した PMTiles の sha256。base_map.source_file の sha256 を指す
+      en: sha256 of the fetched PMTiles. Refers to sha256 in base_map.source_file

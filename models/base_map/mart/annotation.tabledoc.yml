@@ -25,38 +25,86 @@ sources:
 primary_key: [tile_x, tile_y, feature_index]
 columns:
   - name: tile_x
-    title: タイルの x
-    description: 地物の部分が入っているズームレベル 16 のタイル（約 600m 角）の x
+    title:
+      ja: タイルの x
+      en: Tile x
+    description:
+      ja: 地物の部分が入っているズームレベル 16 のタイル（約 600m 角）の x
+      en: x of the zoom level 16 tile (about 600m square) containing the part of the feature
   - name: tile_y
-    title: タイルの y
-    description: 地物の部分が入っているズームレベル 16 のタイルの y
+    title:
+      ja: タイルの y
+      en: Tile y
+    description:
+      ja: 地物の部分が入っているズームレベル 16 のタイルの y
+      en: y of the zoom level 16 tile containing the part of the feature
   - name: feature_index
-    title: タイル内の番号
-    description: タイルの中でのそのレイヤーの地物の順番（0 から）。配布されるタイルが更新されると変わる
+    title:
+      ja: タイル内の番号
+      en: Index within tile
+    description:
+      ja: タイルの中でのそのレイヤーの地物の順番（0 から）。配布されるタイルが更新されると変わる
+      en: Order of the feature within its layer in the tile (starting from 0). Changes when the distributed tiles are updated
   - name: code
-    title: 地物種別コード
-    description: タイルの vt_code。名前は base_map.code にある
+    title:
+      ja: 地物種別コード
+      en: Feature type code
+    description:
+      ja: タイルの vt_code。名前は base_map.code にある
+      en: vt_code of the tile. The name is in base_map.code
   - name: type
-    title: 種別
-    description: 地物種別コードの名前
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 地物種別コードの名前
+      en: Name of the feature type code
   - name: subtype
-    title: 種別の細分
-    description: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+    title:
+      ja: 種別の細分
+      en: Subtype
+    description:
+      ja: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+      en: '"通常部" (ordinary section), "橋・高架" (bridge or elevated), "トンネル" (tunnel), and so on. NULL for codes without subdivisions'
   - name: text
-    title: 文字
-    description: 地図に書く文字（地名・施設名・標高値など）
+    title:
+      ja: 文字
+      en: Text
+    description:
+      ja: 地図に書く文字（地名・施設名・標高値など）
+      en: Text written on the map (place names, facility names, elevation values, and so on)
   - name: arrangement
-    title: 字列の向き
-    description: 1 横書き・2 縦書き・3 横書きの自由字列・4 縦書きの自由字列。字列でない注記は NULL
+    title:
+      ja: 字列の向き
+      en: Text orientation
+    description:
+      ja: 1 横書き・2 縦書き・3 横書きの自由字列・4 縦書きの自由字列。字列でない注記は NULL
+      en: 1 horizontal, 2 vertical, 3 horizontal free-form character string, 4 vertical free-form character string. NULL for annotations that are not character strings
   - name: angle
-    title: 角度
-    description: 文字や記号を表示する角度（度）。東を 0 として反時計回り
+    title:
+      ja: 角度
+      en: Angle
+    description:
+      ja: 文字や記号を表示する角度（度）。東を 0 として反時計回り
+      en: Angle (degrees) at which the text or symbol is displayed. Counterclockwise with east as 0
   - name: flag17
-    title: ズームレベル 17 の表示
-    description: 0 ズームレベル 16 だけで表示・1 16 と 17 の両方で表示・2 17 だけで表示。地理院地図で拡大したときの出し分けに使う値
+    title:
+      ja: ズームレベル 17 の表示
+      en: Display at zoom level 17
+    description:
+      ja: 0 ズームレベル 16 だけで表示・1 16 と 17 の両方で表示・2 17 だけで表示。地理院地図で拡大したときの出し分けに使う値
+      en: 0 shown only at zoom level 16, 1 shown at both 16 and 17, 2 shown only at 17. Value used to switch what is displayed when zooming in on GSI Maps
   - name: geometry
-    title: ジオメトリ
-    description: 地物のタイルの中の部分の形（経緯度 JGD2011）。タイルの境界で切ってある
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 地物のタイルの中の部分の形（経緯度 JGD2011）。タイルの境界で切ってある
+      en: Shape of the part of the feature within the tile (longitude and latitude, JGD2011). Cut at tile boundaries
   - name: source_sha256
-    title: 元のファイル
-    description: 取得した PMTiles の sha256。base_map.source_file の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 取得した PMTiles の sha256。base_map.source_file の sha256 を指す
+      en: sha256 of the fetched PMTiles. Refers to sha256 in base_map.source_file

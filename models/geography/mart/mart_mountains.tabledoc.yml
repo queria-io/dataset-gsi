@@ -24,42 +24,92 @@ sources:
   - kihonjohochousa41139
 columns:
   - name: mountain_id
-    title: 連番
-    description: 配布データの連番
+    title:
+      ja: 連番
+      en: Sequence number
+    description:
+      ja: 配布データの連番
+      en: Serial number in the distributed data
   - name: index_number
-    title: 索引番号
-    description: 配布データの索引番号。同じ山に山頂が複数あるときは 14-1・14-2 のように枝番が付く
+    title:
+      ja: 索引番号
+      en: Index number
+    description:
+      ja: 配布データの索引番号。同じ山に山頂が複数あるときは 14-1・14-2 のように枝番が付く
+      en: Index number in the distributed data. When one mountain has multiple summits, branch numbers are added, as in 14-1 and 14-2
   - name: mountain_index
-    title: 山の通し番号
-    description: index_number から枝番を除いた番号。1つの山を数えるときの単位で、1003 通りある
+    title:
+      ja: 山の通し番号
+      en: Mountain serial number
+    description:
+      ja: index_number から枝番を除いた番号。1つの山を数えるときの単位で、1003 通りある
+      en: Number obtained by removing the branch number from index_number. The unit for counting one mountain, with 1003 distinct values
   - name: mountain_name
-    title: 山名
+    title:
+      ja: 山名
+      en: Mountain name
   - name: peak_name
-    title: 山頂名
-    description: 山名に添えられた山頂名（例 富士山の剣ヶ峯、大雪山の旭岳）。付いていない行は NULL
+    title:
+      ja: 山頂名
+      en: Summit name
+    description:
+      ja: 山名に添えられた山頂名（例 富士山の剣ヶ峯、大雪山の旭岳）。付いていない行は NULL
+      en: Summit name attached to the mountain name (e.g., 剣ヶ峯 of 富士山, 旭岳 of 大雪山). NULL for rows without one
   - name: mountain_name_kana
-    title: 山名よみ
+    title:
+      ja: 山名よみ
+      en: Mountain name reading
   - name: peak_name_kana
-    title: 山頂名よみ
+    title:
+      ja: 山頂名よみ
+      en: Summit name reading
   - name: elevation_m
-    title: 標高（m）
-    description: 山頂の標高。メートル単位の整数
+    title:
+      ja: 標高（m）
+      en: Elevation (m)
+    description:
+      ja: 山頂の標高。メートル単位の整数
+      en: Elevation of the summit. Integer in meters
   - name: point_type
-    title: 種別
-    description: 標高の出どころ。三角点・標高点・測定点
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 標高の出どころ。三角点・標高点・測定点
+      en: Origin of the elevation value. "三角点" (triangulation point), "標高点" (spot height), or "測定点" (measured point)
   - name: prefectures
-    title: 都道府県
-    description: 山頂のある都道府県。複数にまたがるときは空白区切り（例 山梨県 静岡県）
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 山頂のある都道府県。複数にまたがるときは空白区切り（例 山梨県 静岡県）
+      en: Prefectures where the summit is located. Separated by spaces when spanning more than one (e.g., 山梨県 静岡県)
   - name: prefecture_list
-    title: 都道府県（リスト）
-    description: prefectures を空白で分けたリスト。list_contains で都道府県を絞れる
+    title:
+      ja: 都道府県（リスト）
+      en: Prefectures (list)
+    description:
+      ja: prefectures を空白で分けたリスト。list_contains で都道府県を絞れる
+      en: List obtained by splitting prefectures on spaces. Prefectures can be filtered with list_contains
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geometry
-    title: 山頂ポイント
-    description: 経度・緯度から生成したポイント
+    title:
+      ja: 山頂ポイント
+      en: Summit point
+    description:
+      ja: 経度・緯度から生成したポイント
+      en: Point generated from longitude and latitude
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file
