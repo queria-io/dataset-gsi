@@ -25,60 +25,128 @@ sources:
 columns:
   - name: monument_id
     title: ID
-    description: 伝承碑の ID（例 01202-001）。先頭 5 桁は申請した市区町村のコード
+    description:
+      ja: 伝承碑の ID（例 01202-001）。先頭 5 桁は申請した市区町村のコード
+      en: ID of the disaster monument (e.g., 01202-001). The first 5 digits are the code of the municipality that applied
   - name: city_code
-    title: 市区町村コード
-    description: 掲載を申請した市区町村のコード（5 桁）。所在地の市区町村と違うことがある
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 掲載を申請した市区町村のコード（5 桁）。所在地の市区町村と違うことがある
+      en: Code (5 digits) of the municipality that applied for publication. May differ from the municipality where the monument is located
     entity: city
   - name: monument_name
-    title: 碑名
+    title:
+      ja: 碑名
+      en: Monument name
   - name: erected_year_label
-    title: 建立年（原文）
-    description: 配布データの建立年をそのまま入れた文字列。「不明」「1940頃」「不明(1896？)」のような表記を含む
+    title:
+      ja: 建立年（原文）
+      en: Year erected (original text)
+    description:
+      ja: 配布データの建立年をそのまま入れた文字列。「不明」「1940頃」「不明(1896？)」のような表記を含む
+      en: String containing the erection year exactly as in the distributed data. Includes notations such as "不明" (unknown), "1940頃" (around 1940), and "不明(1896？)" (unknown (1896?))
   - name: erected_year
-    title: 建立年
-    description: erected_year_label が西暦4桁だけのときの年。それ以外（不明・推定・複数年）は NULL
+    title:
+      ja: 建立年
+      en: Year erected
+    description:
+      ja: erected_year_label が西暦4桁だけのときの年。それ以外（不明・推定・複数年）は NULL
+      en: Year when erected_year_label is only a 4-digit Western calendar year. NULL otherwise (unknown, estimated, or multiple years)
   - name: address
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: disaster_name
-    title: 災害名
-    description: 碑が伝える災害の名称。同じ災害でも碑ごとに表記が違うことがある
+    title:
+      ja: 災害名
+      en: Disaster name
+    description:
+      ja: 碑が伝える災害の名称。同じ災害でも碑ごとに表記が違うことがある
+      en: Name of the disaster the monument records. The same disaster may be written differently from monument to monument
   - name: disaster_type
-    title: 災害種別
-    description: 災害種別を「・」でつないだ文字列（例 洪水・土砂災害）
+    title:
+      ja: 災害種別
+      en: Disaster type
+    description:
+      ja: 災害種別を「・」でつないだ文字列（例 洪水・土砂災害）
+      en: String of disaster types joined with "・" (e.g., 洪水・土砂災害 (floods and sediment disasters))
   - name: is_flood
-    title: 災害種別に洪水を含む
+    title:
+      ja: 災害種別に洪水を含む
+      en: Disaster types include flood
   - name: is_landslide
-    title: 災害種別に土砂災害を含む
+    title:
+      ja: 災害種別に土砂災害を含む
+      en: Disaster types include sediment disaster
   - name: is_storm_surge
-    title: 災害種別に高潮を含む
+    title:
+      ja: 災害種別に高潮を含む
+      en: Disaster types include storm surge
   - name: is_earthquake
-    title: 災害種別に地震を含む
+    title:
+      ja: 災害種別に地震を含む
+      en: Disaster types include earthquake
   - name: is_tsunami
-    title: 災害種別に津波を含む
+    title:
+      ja: 災害種別に津波を含む
+      en: Disaster types include tsunami
   - name: is_volcano
-    title: 災害種別に火山災害を含む
+    title:
+      ja: 災害種別に火山災害を含む
+      en: Disaster types include volcanic disaster
   - name: is_other
-    title: 災害種別にその他を含む
+    title:
+      ja: 災害種別にその他を含む
+      en: Disaster types include other
   - name: lore
-    title: 伝承内容
-    description: 碑が伝える災害の様相・被害・教訓の説明文
+    title:
+      ja: 伝承内容
+      en: Lore content
+    description:
+      ja: 碑が伝える災害の様相・被害・教訓の説明文
+      en: Description of the circumstances, damage, and lessons of the disaster that the monument records
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geometry
-    title: 伝承碑ポイント
-    description: 経度・緯度から生成したポイント。地理院地図上の伝承碑アイコンの位置
+    title:
+      ja: 伝承碑ポイント
+      en: Disaster lore monument point
+    description:
+      ja: 経度・緯度から生成したポイント。地理院地図上の伝承碑アイコンの位置
+      en: Point generated from longitude and latitude. Position of the disaster monument icon on GSI Maps
   - name: published_date
-    title: 公開日
-    description: 地理院地図に掲載した日
+    title:
+      ja: 公開日
+      en: Publication date
+    description:
+      ja: 地理院地図に掲載した日
+      en: Date of publication on GSI Maps
   - name: last_revised_date
-    title: 最終修正公開日
-    description: 掲載内容を修正して公開し直した日のうち最新のもの。修正していない碑は NULL
+    title:
+      ja: 最終修正公開日
+      en: Last revised publication date
+    description:
+      ja: 掲載内容を修正して公開し直した日のうち最新のもの。修正していない碑は NULL
+      en: Latest of the dates on which the published content was revised and republished. NULL for monuments that have not been revised
   - name: restriction
-    title: 制限事項
-    description: 写真の二次利用や立ち入りについての制限事項。無い碑は NULL
+    title:
+      ja: 制限事項
+      en: Restrictions
+    description:
+      ja: 写真の二次利用や立ち入りについての制限事項。無い碑は NULL
+      en: Restrictions on secondary use of photographs or on entry. NULL for monuments without any
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

@@ -23,30 +23,62 @@ sources:
   - hinanbasho
 columns:
   - name: site_id
-    title: 共通ID
-    description: 市区町村コードを含む指定避難所の共通ID
+    title:
+      ja: 共通ID
+      en: Common ID
+    description:
+      ja: 市区町村コードを含む指定避難所の共通ID
+      en: Common ID of the designated shelter, including the municipality code
   - name: prefecture_and_city
-    title: 都道府県名及び市町村名
+    title:
+      ja: 都道府県名及び市町村名
+      en: Prefecture name and municipality name
   - name: site_name
-    title: 施設・場所名
+    title:
+      ja: 施設・場所名
+      en: Facility or place name
   - name: address
-    title: 住所
+    title:
+      ja: 住所
+      en: Address
   - name: same_address_as_evacuation_site
-    title: 指定緊急避難場所との住所同一
-    description: 同一住所の指定緊急避難場所が存在する場合 TRUE
+    title:
+      ja: 指定緊急避難場所との住所同一
+      en: Same address as designated emergency evacuation site
+    description:
+      ja: 同一住所の指定緊急避難場所が存在する場合 TRUE
+      en: TRUE if a designated emergency evacuation site exists at the same address
   - name: additional_matters
-    title: その他市町村長が必要と認める事項
+    title:
+      ja: その他市町村長が必要と認める事項
+      en: Other matters deemed necessary by the mayor
   - name: accepted_evacuees
-    title: 受入対象者
+    title:
+      ja: 受入対象者
+      en: Persons eligible for acceptance
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geometry
-    title: 避難所ポイント
-    description: '経度・緯度から生成したポイント (CRS: EPSG:6668 / JGD2011)'
+    title:
+      ja: 避難所ポイント
+      en: Shelter point
+    description:
+      ja: '経度・緯度から生成したポイント (CRS: EPSG:6668 / JGD2011)'
+      en: 'Point generated from longitude and latitude (CRS: EPSG:6668 / JGD2011)'
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file

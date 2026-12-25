@@ -24,15 +24,31 @@ sources:
 primary_key: [layer, code]
 columns:
   - name: layer
-    title: レイヤー
-    description: タイルのレイヤー名（RdEdg・BldA など）
+    title:
+      ja: レイヤー
+      en: Layer
+    description:
+      ja: タイルのレイヤー名（RdEdg・BldA など）
+      en: Layer name of the tile (such as RdEdg or BldA)
     dimension: categorical
   - name: code
-    title: コード
-    description: タイルの vt_code
+    title:
+      ja: コード
+      en: Code
+    description:
+      ja: タイルの vt_code
+      en: vt_code of the tile
   - name: name
-    title: 名前
-    description: コードの分類の名前（「普通建物」「道路縁 通常部」「標高点（測点）」など）
+    title:
+      ja: 名前
+      en: Name
+    description:
+      ja: コードの分類の名前（「普通建物」「道路縁 通常部」「標高点（測点）」など）
+      en: Name of the code classification (such as "普通建物" (ordinary building), "道路縁 通常部" (road edge, ordinary section), or "標高点（測点）" (spot height, survey point))
   - name: part
-    title: 細分
-    description: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+    title:
+      ja: 細分
+      en: Subdivision
+    description:
+      ja: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+      en: '"通常部" (ordinary section), "橋・高架" (bridge or elevated), "トンネル" (tunnel), and so on. NULL for codes without subdivisions'
