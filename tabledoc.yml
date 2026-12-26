@@ -97,9 +97,15 @@ spatial_coverage:
 update_frequency: irregular
 schemas:
   - name: disaster
-    title: 防災
+    title:
+      ja: 防災
+      en: Disaster prevention
   - name: geography
-    title: 地理
+    title:
+      ja: 地理
+      en: Geography
   - name: base_map
-    title: 地図の地物
+    title:
+      ja: 地図の地物
+      en: Map features
     description: 国土地理院最適化ベクトルタイルの地物です。1 テーブルが 1 つのレイヤーに当たります
