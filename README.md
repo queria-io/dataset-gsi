@@ -203,3 +203,7 @@ uv sync
 bash scripts/build.sh                       # disaster と geography のスキーマだけ（毎月の Sync と同じ）
 SYNC_MODE=base_map bash scripts/build.sh    # 地図の地物（手元で作る）
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
