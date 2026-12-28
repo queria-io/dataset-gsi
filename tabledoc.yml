@@ -26,22 +26,40 @@ description:
     Source: Processed from GSI "Designated emergency evacuation site data", "Area survey of prefectures and municipalities nationwide", "Natural disaster commemorative monument data", "Elevations of major mountains in Japan", and "GSI optimized vector tiles".
 image: cover.png
 topics:
-  - 防災
-  - 避難場所
-  - 避難所
-  - 指定緊急避難場所
-  - 指定避難所
-  - GIS
-  - 面積
-  - 自然災害伝承碑
-  - 山岳
-  - 標高
-  - 地図
-  - 道路
-  - 建物
-  - 等高線
-  - ベクトルタイル
-  - 国土地理院
+  ja:
+    - 防災
+    - 避難場所
+    - 避難所
+    - 指定緊急避難場所
+    - 指定避難所
+    - GIS
+    - 面積
+    - 自然災害伝承碑
+    - 山岳
+    - 標高
+    - 地図
+    - 道路
+    - 建物
+    - 等高線
+    - ベクトルタイル
+    - 国土地理院
+  en:
+    - disaster prevention
+    - evacuation sites
+    - evacuation shelters
+    - designated emergency evacuation sites
+    - designated evacuation shelters
+    - GIS
+    - land area
+    - natural disaster monuments
+    - mountains
+    - elevation
+    - maps
+    - roads
+    - buildings
+    - contour lines
+    - vector tiles
+    - Geospatial Information Authority of Japan
 synonyms:
   - 避難所
   - 避難場所
