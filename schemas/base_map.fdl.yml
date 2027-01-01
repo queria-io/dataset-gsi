@@ -1,0 +1,6 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: base_map
+title:
+  ja: 地図の地物
+  en: Map features
+description: 国土地理院最適化ベクトルタイルの地物です。1 テーブルが 1 つのレイヤーに当たります

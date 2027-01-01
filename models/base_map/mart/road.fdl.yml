@@ -1,0 +1,139 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: base_map.road
+title:
+  ja: 道路中心線
+  en: Road centerlines
+description:
+  ja: |-
+    国土地理院最適化ベクトルタイルのレイヤー RdCL です。道路の中心線です。国道・都道府県道などの道路の分類、幅員の区分、有料かどうかを持ちます。1 行は、1 つの地物のうちズームレベル 16 のタイル 1 枚に入る部分です。
+
+    - タイルの境界をまたぐ地物は、タイルごとの複数の行に分かれています。形はタイルの境界で切られていて、隣のタイルの行と重なりません
+    - 縮尺レベル 25000 または 2500 の地図情報から作られています。どちらになるかは地域によって異なります
+    - tile_x・tile_y が近い順に並んでいるので、範囲で絞り込むと速く読み込めます
+  en: |-
+    Layer RdCL of the GSI Optimized Vector Tile. Road centerlines, with attributes for the road class (national road, prefectural road, and so on), the width class, and whether the road is toll. Each row is the part of one feature that falls within one zoom level 16 tile.
+
+    - A feature that crosses a tile boundary is split into one row per tile. Shapes are clipped at the tile boundary and do not overlap the rows of neighboring tiles.
+    - Features are made from map information at scale level 25000 or 2500, and which of the two applies depends on the area.
+    - Rows are sorted by tile (nearby tile_x and tile_y are adjacent), so filtering by range reads quickly.
+topics:
+  - 道路
+  - 道路中心線
+  - 地図
+  - 国土地理院
+sources:
+  - optimal_bvmap
+primary_key: [tile_x, tile_y, feature_index]
+columns:
+  - name: tile_x
+    title:
+      ja: タイルの x
+      en: Tile x
+    description:
+      ja: 地物の部分が入っているズームレベル 16 のタイル（約 600m 角）の x
+      en: x of the zoom level 16 tile (about 600m square) containing the part of the feature
+  - name: tile_y
+    title:
+      ja: タイルの y
+      en: Tile y
+    description:
+      ja: 地物の部分が入っているズームレベル 16 のタイルの y
+      en: y of the zoom level 16 tile containing the part of the feature
+  - name: feature_index
+    title:
+      ja: タイル内の番号
+      en: Index within tile
+    description:
+      ja: タイルの中でのそのレイヤーの地物の順番（0 から）。配布されるタイルが更新されると変わる
+      en: Order of the feature within its layer in the tile (starting from 0). Changes when the distributed tiles are updated
+  - name: code
+    title:
+      ja: 地物種別コード
+      en: Feature type code
+    description:
+      ja: タイルの vt_code。名前は base_map.code にある
+      en: vt_code of the tile. The name is in base_map.code
+  - name: type
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 地物種別コードの名前
+      en: Name of the feature type code
+  - name: subtype
+    title:
+      ja: 種別の細分
+      en: Subtype
+    description:
+      ja: 通常部・橋・高架・トンネルなど。細分の無いコードは NULL
+      en: '"通常部" (ordinary section), "橋・高架" (bridge or elevated), "トンネル" (tunnel), and so on. NULL for codes without subdivisions'
+  - name: road_class
+    title:
+      ja: 道路の分類
+      en: Road classification
+    description:
+      ja: 国道・都道府県道・市区町村道等・高速自動車国道等など
+      en: '"国道" (national highway), "都道府県道" (prefectural road), "市区町村道等" (municipal road and similar), "高速自動車国道等" (national expressway and similar), and so on'
+  - name: width_class
+    title:
+      ja: 幅員の区分
+      en: Road width category
+    description:
+      ja: 3m未満・3m-5.5m未満・5.5m-13m未満・13m-19.5m未満・19.5m以上など
+      en: 3m未満 (less than 3m), 3m-5.5m未満 (3m to less than 5.5m), 5.5m-13m未満 (5.5m to less than 13m), 13m-19.5m未満 (13m to less than 19.5m), 19.5m以上 (19.5m or more), and so on
+  - name: display_width
+    title:
+      ja: 表示用の幅員
+      en: Road width for display
+    description:
+      ja: 地理院地図で道路を描く幅を決める値。実際の道路の幅ではない
+      en: Value that determines the width at which GSI Maps draws the road. Not the actual width of the road
+  - name: toll
+    title:
+      ja: 有料区分
+      en: Toll category
+    description:
+      ja: 無料・有料など
+      en: '"無料" (free), "有料" (toll), and so on'
+  - name: motorway
+    title:
+      ja: 高速道路
+      en: Expressway
+    description:
+      ja: 0 高速道路以外・1 高速道路・9 不明
+      en: 0 not an expressway, 1 expressway, 9 unknown
+  - name: level
+    title:
+      ja: 階層順
+      en: Level order
+    description:
+      ja: 0〜4。重なった地物（高架の道路など）の上下の順
+      en: 0 to 4. Vertical order of overlapping features (such as elevated roads)
+  - name: draw_order
+    title:
+      ja: 描画順
+      en: Drawing order
+    description:
+      ja: 地図に描くときの重ねる順
+      en: Stacking order used when drawing on the map
+  - name: flag17
+    title:
+      ja: ズームレベル 17 の表示
+      en: Display at zoom level 17
+    description:
+      ja: 0 ズームレベル 16 だけで表示・1 16 と 17 の両方で表示・2 17 だけで表示。地理院地図で拡大したときの出し分けに使う値
+      en: 0 shown only at zoom level 16, 1 shown at both 16 and 17, 2 shown only at 17. Value used to switch what is displayed when zooming in on GSI Maps
+  - name: geometry
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 地物のタイルの中の部分の形（経緯度 JGD2011）。タイルの境界で切ってある
+      en: Shape of the part of the feature within the tile (longitude and latitude, JGD2011). Cut at tile boundaries
+  - name: source_sha256
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 取得した PMTiles の sha256。base_map.source_file の sha256 を指す
+      en: sha256 of the fetched PMTiles. Refers to sha256 in base_map.source_file

@@ -1,0 +1,133 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: disaster.emergency_evacuation_sites
+title:
+  ja: 指定緊急避難場所
+  en: Designated emergency evacuation sites
+description:
+  ja: |-
+    全国の指定緊急避難場所（災害対策基本法第 49 条の 4）の位置と、対応する災害の種別です。
+
+    - 緯度・経度が欠損している行は除いています
+    - site_id の 2〜6 文字目が市区町村コード（5 桁）です
+  en: |-
+    Locations of designated emergency evacuation sites nationwide (Article 49-4 of the Disaster Countermeasures Basic Act) and the types of disasters each site is designated for.
+
+    - Rows with a missing latitude or longitude are excluded.
+    - Characters 2 to 6 of site_id are the municipality code (5 digits).
+topics:
+  - 防災
+  - 避難場所
+  - 避難所
+  - GIS
+  - 国土地理院
+sources:
+  - hinanbasho
+columns:
+  - name: site_id
+    title:
+      ja: 共通ID
+      en: Common ID
+    description:
+      ja: 市区町村コードを含む指定緊急避難場所の共通ID
+      en: Common ID of the designated emergency evacuation site, including the municipality code
+  - name: prefecture_and_city
+    title:
+      ja: 都道府県名及び市町村名
+      en: Prefecture name and municipality name
+  - name: site_name
+    title:
+      ja: 施設・場所名
+      en: Facility or place name
+  - name: address
+    title:
+      ja: 住所
+      en: Address
+  - name: for_flood
+    title:
+      ja: 洪水
+      en: Flood
+    description:
+      ja: 洪水に対応する指定緊急避難場所
+      en: Designated emergency evacuation site for floods
+  - name: for_landslide
+    title:
+      ja: 崖崩れ・土石流・地滑り
+      en: Slope failure, debris flow, and landslide
+    description:
+      ja: 崖崩れ、土石流及び地滑りに対応する指定緊急避難場所
+      en: Designated emergency evacuation site for cliff collapses, debris flows, and landslides
+  - name: for_storm_surge
+    title:
+      ja: 高潮
+      en: Storm surge
+    description:
+      ja: 高潮に対応する指定緊急避難場所
+      en: Designated emergency evacuation site for storm surges
+  - name: for_earthquake
+    title:
+      ja: 地震
+      en: Earthquake
+    description:
+      ja: 地震に対応する指定緊急避難場所
+      en: Designated emergency evacuation site for earthquakes
+  - name: for_tsunami
+    title:
+      ja: 津波
+      en: Tsunami
+    description:
+      ja: 津波に対応する指定緊急避難場所
+      en: Designated emergency evacuation site for tsunamis
+  - name: for_large_fire
+    title:
+      ja: 大規模な火事
+      en: Large-scale fire
+    description:
+      ja: 大規模な火事に対応する指定緊急避難場所
+      en: Designated emergency evacuation site for large-scale fires
+  - name: for_inland_flooding
+    title:
+      ja: 内水氾濫
+      en: Inland flooding
+    description:
+      ja: 内水氾濫に対応する指定緊急避難場所
+      en: Designated emergency evacuation site for inland flooding
+  - name: for_volcano
+    title:
+      ja: 火山現象
+      en: Volcanic phenomena
+    description:
+      ja: 火山現象に対応する指定緊急避難場所
+      en: Designated emergency evacuation site for volcanic phenomena
+  - name: same_address_as_shelter
+    title:
+      ja: 指定避難所との住所同一
+      en: Same address as designated shelter
+    description:
+      ja: 同一住所の指定避難所が存在する場合 TRUE
+      en: TRUE if a designated shelter exists at the same address
+  - name: latitude
+    title:
+      ja: 緯度
+      en: Latitude
+  - name: longitude
+    title:
+      ja: 経度
+      en: Longitude
+  - name: geometry
+    title:
+      ja: 避難場所ポイント
+      en: Evacuation site point
+    description:
+      ja: '経度・緯度から生成したポイント (CRS: EPSG:6668 / JGD2011)'
+      en: 'Point generated from longitude and latitude (CRS: EPSG:6668 / JGD2011)'
+  - name: note
+    title:
+      ja: 備考
+      en: Remarks
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+      en: SHA-256 of the file this row was read from. Corresponds to sha256 in source_file
